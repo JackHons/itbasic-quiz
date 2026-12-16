@@ -8,7 +8,7 @@ const J = require("./judge.cjs");
 
 const PUB = process.env.QUIZ_OUT_DIR ? path.resolve(process.env.QUIZ_OUT_DIR) : path.join(__dirname, "..", "public");
 const ARTIFACTS = ["index.html", "itbasic-quiz.html"].map((f) => path.join(PUB, f));
-if (PUB === path.join(__dirname, "..", "public")) ARTIFACTS.push(path.join(__dirname, "..", "docs", "index.html"));
+if (PUB === path.join(__dirname, "..", "public")) ["index.html", "itbasic-quiz.html"].forEach((f) => ARTIFACTS.push(path.join(__dirname, "..", "docs", f)));
 // Pages(docs) 與自架(public) 必須是同一份位元組，否則兩邊行為會悄悄分岔
 const base = fs.readFileSync(ARTIFACTS[0], "utf8");
 ARTIFACTS.slice(1).forEach((f) => {

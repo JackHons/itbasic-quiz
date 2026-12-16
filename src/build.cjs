@@ -121,9 +121,9 @@ const outDir = process.env.QUIZ_OUT_DIR ? path.resolve(process.env.QUIZ_OUT_DIR)
 const pagesDir = path.join(__dirname, "..", "docs");
 fs.mkdirSync(outDir, { recursive: true });
 fs.mkdirSync(pagesDir, { recursive: true });
-// 同一份內容三個檔名：docs/index.html 給 GitHub Pages（分支來源只接受 / 或 /docs），
+// 同一份內容四個檔名（Pages 只服務 /docs，故兩個檔名都要放）：docs/index.html 給 GitHub Pages（分支來源只接受 / 或 /docs），
 // public/ 兩個檔名保留自架與 ZIP 交付時的既有連結，test.cjs 會驗證三者完全相同避免漂移
-const outputs = [path.join(outDir, "index.html"), path.join(outDir, "itbasic-quiz.html"), path.join(pagesDir, "index.html")];
+const outputs = [path.join(outDir, "index.html"), path.join(outDir, "itbasic-quiz.html"), path.join(pagesDir, "index.html"), path.join(pagesDir, "itbasic-quiz.html")];
 const out = outputs[0];
 outputs.forEach((f) => fs.writeFileSync(f, html));
 fs.writeFileSync(path.join(pagesDir, ".nojekyll"), "");

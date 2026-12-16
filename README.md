@@ -12,6 +12,7 @@ A 庫 50 題 + B 庫 50 題（80 選擇 + 20 填空），每题附解釋與錯�
 
 ```
 docs/index.html              ← GitHub Pages 實際服務的檔案（Pages 來源：main 分支 + /docs）
+docs/itbasic-quiz.html       ← Pages 上的舊檔名別名（與 index.html 相同內容）
 public/index.html            ← 自架時的根頁，與 docs/index.html 逐位元組相同
 public/itbasic-quiz.html     ← 同一份產物的舊檔名，保留既有連結
 server.cjs                   ← 自架用的零相依靜態伺服器（Node 18+）
@@ -42,8 +43,8 @@ node src/build.cjs             # → public/index.html + public/itbasic-quiz.htm
 node src/test.cjs              # 期望最後輸出「✅ 全部單測通過」
 ```
 
-題庫來源檔預設讀 `data/`，可用 `BANK_A`／`BANK_B` 覆寫；輸出目錄可用 `QUIZ_OUT_DIR` 覆寫。
-改解釋或填空可接受答案，改的是 `src/content.cjs`；改完重跑上面三行。
+題庫來源檔預設讀 `data/`，可用 `BANK_A`／`BANK_B` 覆寫；輸出目錄可用 `QUIZ_OUT_DIR` 覆寫（只影響 `public/`，`docs/` 一律寫入）。
+改解釋或填空可接受答案，改的是 `src/content.cjs`；改完重跑上面三行，再 `git commit && git push origin main`，Pages 會自動重建。
 
 ## 填空判題規則
 
