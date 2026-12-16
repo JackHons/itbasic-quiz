@@ -1,0 +1,1137 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="ITBasic 100 題答題測試（日常辦公與基礎詞彙 50 題 + 電腦硬件與作業系統 50 題）：練習／考試兩種模式，每題附正解原因與錯誤選項逐項點評。">
+<meta name="color-scheme" content="light">
+<title>ITBasic 答題測試｜100 題含逐項解釋</title>
+<style>/* ITBasic 答題測試 —— 視覺沿用課件識別色（navy / paper / amber / blue） */
+:root{
+  --navy:#14233a; --navy2:#1d3153; --paper:#f4f0e7; --card:#fffdf7;
+  --amber:#f3cc78; --amber2:#d9a93f; --blue:#2453a4; --blue-soft:#e8eefb;
+  --ink:#1d2536; --ink2:#5a6478; --line:#ddd5c3;
+  --ok:#1f7a4d; --ok-soft:#e6f4ec; --bad:#b23b3b; --bad-soft:#fbeceb;
+  --warn:#8a6100; --warn-soft:#fdf3dc;
+  --r:14px; --shadow:0 1px 2px rgba(20,35,58,.08), 0 8px 24px rgba(20,35,58,.08);
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{
+  margin:0; background:var(--paper); color:var(--ink);
+  font-family:"PingFang TC","Microsoft JhengHei","Noto Sans TC","Heiti TC","Segoe UI",system-ui,-apple-system,sans-serif;
+  font-size:16px; line-height:1.7;
+}
+#app{max-width:960px; margin:0 auto; padding:18px 14px 90px}
+h1,h2,h3,h4{margin:0 0 .35em; line-height:1.35; font-weight:700}
+h1{font-size:clamp(21px,3.2vw,30px)}
+h2{font-size:19px}
+h3{font-size:16px}
+p{margin:.35em 0}
+small{color:var(--ink2); font-size:13px}
+a{color:var(--blue)}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+
+/* ---------- top bar ---------- */
+.topbar{display:flex; align-items:center; gap:10px; flex-wrap:wrap; margin-bottom:14px}
+.brand{display:flex; align-items:baseline; gap:8px; font-weight:700; color:var(--navy)}
+.brand .dot{width:10px;height:10px;border-radius:50%;background:var(--amber);display:inline-block}
+.topbar .spacer{flex:1}
+.pill{border:1px solid var(--line); background:var(--card); border-radius:999px; padding:4px 12px; font-size:13px; color:var(--ink2)}
+.pill.mode-practice{color:var(--blue); background:var(--blue-soft); border-color:#c4d5f2}
+.pill.mode-exam{color:var(--warn); background:var(--warn-soft); border-color:#eddcb4}
+.pill.timer{font-variant-numeric:tabular-nums; color:var(--navy); font-weight:700}
+.pill.timer.low{color:var(--bad); background:var(--bad-soft); border-color:#eecaca}
+
+/* ---------- cards ---------- */
+.card{background:var(--card); border:1px solid var(--line); border-radius:var(--r); box-shadow:var(--shadow); padding:16px; margin-bottom:14px}
+.card.tight{padding:12px}
+.card.hero{background:linear-gradient(135deg,var(--navy),var(--navy2)); color:#fff; border-color:var(--navy)}
+.card.hero .sub{color:#cfd9ea}
+.card.hero h1{color:#fff}
+.kv{display:flex; gap:10px; flex-wrap:wrap; font-size:14px; color:var(--ink2)}
+.kv b{color:var(--navy)}
+
+/* ---------- chips / groups ---------- */
+.group{margin:14px 0}
+.group>.label{font-size:13px; font-weight:700; color:var(--navy); letter-spacing:.02em; margin-bottom:6px; display:flex; gap:8px; align-items:center}
+.chips{display:flex; flex-wrap:wrap; gap:8px}
+.chip{border:1px solid var(--line); background:#fff; color:var(--ink); border-radius:10px; padding:7px 12px; font-size:14px; cursor:pointer; font-family:inherit}
+.chip:hover{border-color:var(--amber2)}
+.chip[aria-pressed="true"]{background:var(--navy); border-color:var(--navy); color:#fff}
+.chip .n{opacity:.6; font-size:12px; margin-left:4px; font-variant-numeric:tabular-nums}
+.chip.amber[aria-pressed="true"]{background:var(--amber); border-color:var(--amber2); color:var(--navy)}
+.switch{display:flex; align-items:center; gap:9px; font-size:14px; cursor:pointer; user-select:none; padding:6px 0}
+.switch input{width:18px;height:18px;accent-color:var(--blue)}
+.hint{font-size:13px; color:var(--ink2)}
+
+/* ---------- buttons ---------- */
+.btn{font-family:inherit; font-size:15px; border-radius:11px; padding:10px 16px; border:1px solid var(--line); background:#fff; color:var(--ink); cursor:pointer}
+.btn:hover{border-color:var(--amber2)}
+.btn.primary{background:var(--amber); border-color:var(--amber2); color:var(--navy); font-weight:700}
+.btn.dark{background:var(--navy); border-color:var(--navy); color:#fff}
+.btn.blue{background:var(--blue); border-color:var(--blue); color:#fff}
+.btn.ghost{background:transparent}
+.btn.danger{background:#fff; border-color:#e3bcbc; color:var(--bad)}
+.btn:disabled{opacity:.45; cursor:not-allowed}
+.btn.sm{font-size:13px; padding:6px 11px; border-radius:9px}
+.btnrow{display:flex; gap:8px; flex-wrap:wrap; align-items:center}
+.btnrow.end{justify-content:flex-end}
+
+/* ---------- quiz ---------- */
+.bar{height:6px; background:#e2dbc9; border-radius:99px; overflow:hidden; margin:2px 0 14px}
+.bar>i{display:block; height:100%; background:linear-gradient(90deg,var(--amber),var(--amber2)); transition:width .25s}
+.meta{display:flex; gap:8px; flex-wrap:wrap; margin-bottom:8px}
+.tag{font-size:12px; border-radius:999px; padding:3px 10px; background:var(--blue-soft); color:var(--blue); border:1px solid #c9d9f4}
+.tag.src{background:#f0ece1; color:var(--navy); border-color:var(--line)}
+.tag.ans{background:#f0ece1; color:var(--navy); border-color:var(--line)}
+.stem{font-size:clamp(17px,2.3vw,21px); font-weight:600; color:var(--navy); margin:2px 0 14px; word-break:break-word}
+.opts{display:grid; gap:10px}
+.opt{display:flex; gap:11px; align-items:flex-start; text-align:left; width:100%; font-family:inherit; font-size:16px; line-height:1.6;
+  border:1.5px solid var(--line); background:#fff; border-radius:12px; padding:12px 14px; cursor:pointer; color:var(--ink)}
+.opt:hover:not(:disabled){border-color:var(--blue)}
+.opt .letter{flex:0 0 28px; height:28px; border-radius:8px; background:#f0ece1; color:var(--navy); font-weight:700; display:grid; place-items:center; font-size:14px}
+.opt .tx{flex:1}
+.opt .why{display:block; font-size:13.5px; color:var(--ink2); margin-top:4px; line-height:1.6}
+.opt.sel{border-color:var(--blue); background:var(--blue-soft)}
+.opt.sel .letter{background:var(--blue); color:#fff}
+.opt.correct{border-color:var(--ok); background:var(--ok-soft)}
+.opt.correct .letter{background:var(--ok); color:#fff}
+.opt.wrong{border-color:var(--bad); background:var(--bad-soft)}
+.opt.wrong .letter{background:var(--bad); color:#fff}
+.opt:disabled{cursor:default}
+.opt .badge{font-size:12px; font-weight:700; color:var(--navy); align-self:center}
+.fill{display:flex; gap:9px; flex-wrap:wrap}
+.fill input[type=text]{flex:1 1 220px; font-family:inherit; font-size:17px; padding:11px 13px; border:1.5px solid var(--line); border-radius:11px; background:#fff; color:var(--ink)}
+.fill input[type=text]:focus{outline:none; border-color:var(--blue); box-shadow:0 0 0 3px rgba(36,83,164,.13)}
+.fill input.ok{border-color:var(--ok)}
+.fill input.bad{border-color:var(--bad)}
+.fb{margin-top:14px; border-radius:12px; padding:13px 15px; border:1px solid}
+.fb.good{background:var(--ok-soft); border-color:#bfe0cd}
+.fb.bad{background:var(--bad-soft); border-color:#eecaca}
+.fb.skip{background:var(--warn-soft); border-color:#eddcb4}
+.fb .verdict{font-weight:700; color:var(--navy); display:flex; gap:8px; align-items:center; margin-bottom:5px}
+.fb .why{font-size:15px}
+.teach{margin-top:11px; background:#fff9ec; border:1px dashed var(--amber2); border-radius:10px; padding:9px 12px; font-size:13.5px; color:var(--warn)}
+.teach b{color:var(--navy)}
+.nav{position:sticky; bottom:0; background:linear-gradient(to top,var(--paper) 62%,rgba(244,240,231,0)); padding:10px 0 4px; margin-top:4px}
+.grid{display:grid; grid-template-columns:repeat(auto-fill,minmax(40px,1fr)); gap:7px}
+.qbtn{font-family:inherit; font-size:13px; padding:7px 0; border-radius:9px; border:1.5px solid var(--line); background:#fff; color:var(--ink2); cursor:pointer; font-variant-numeric:tabular-nums}
+.qbtn:hover{border-color:var(--blue)}
+.qbtn.done{background:#eef2f8; color:var(--navy); border-color:#c9d6ea}
+.qbtn.cur{outline:2px solid var(--blue); outline-offset:1px; font-weight:700}
+.qbtn.ok{background:var(--ok-soft); border-color:#bfe0cd; color:var(--ok)}
+.qbtn.no{background:var(--bad-soft); border-color:#eecaca; color:var(--bad)}
+.qbtn.mk::after{content:""; display:block; width:5px;height:5px;border-radius:50%;background:var(--amber2); margin:2px auto 0}
+.overlay{position:fixed; inset:0; background:rgba(20,35,58,.45); display:grid; place-items:center; padding:16px; z-index:50}
+.overlay .panel{background:var(--card); border-radius:16px; border:1px solid var(--line); max-width:820px; width:100%; max-height:86vh; overflow:auto; padding:18px; box-shadow:var(--shadow)}
+.x{float:right}
+
+/* ---------- review / result ---------- */
+.score{display:flex; gap:20px; align-items:center; flex-wrap:wrap}
+.ring{width:118px;height:118px;border-radius:50%; background:conic-gradient(var(--blue) calc(var(--p)*1%), #e6e0d0 0); display:grid; place-items:center; flex:0 0 auto}
+.ring>i{width:88px;height:88px;border-radius:50%;background:var(--card); display:grid; place-items:center; font-weight:700; color:var(--navy); font-size:26px; font-style:normal; font-variant-numeric:tabular-nums}
+.stats{display:flex; gap:8px; flex-wrap:wrap}
+.stat{background:#fff; border:1px solid var(--line); border-radius:11px; padding:8px 13px; min-width:88px}
+.stat b{display:block; font-size:20px; color:var(--navy); font-variant-numeric:tabular-nums; line-height:1.3}
+.stat span{font-size:12.5px; color:var(--ink2)}
+.rev{border-left:4px solid var(--line); padding:11px 0 11px 13px; margin-bottom:11px; background:#fffdf7; border-radius:0 11px 11px 0; border-top:1px solid var(--line); border-right:1px solid var(--line); border-bottom:1px solid var(--line)}
+.rev.ok{border-left-color:var(--ok)}
+.rev.no{border-left-color:var(--bad)}
+.rev.skip{border-left-color:var(--amber2)}
+.rev .rh{display:flex; gap:8px; align-items:baseline; flex-wrap:wrap; font-size:13.5px; color:var(--ink2)}
+.rev .rh b{color:var(--navy); font-size:15px}
+.rev .stem2{font-weight:600; margin:4px 0 7px}
+.rev .line{font-size:14.5px; margin:2px 0}
+.rev .line.you{color:var(--bad)}
+.rev .line.right{color:var(--ok)}
+table{width:100%; border-collapse:collapse; font-size:14px}
+th,td{border-bottom:1px solid var(--line); padding:7px 9px; text-align:left; vertical-align:top}
+th{background:#f2eee3; color:var(--navy); font-size:13px}
+td.num{text-align:right; font-variant-numeric:tabular-nums}
+.empty{color:var(--ink2); font-size:14.5px; padding:10px 0}
+.field{display:flex; flex-direction:column; gap:5px; font-size:14px}
+.field input{font-family:inherit; font-size:15px; padding:9px 12px; border:1.5px solid var(--line); border-radius:10px; background:#fff}
+.cols2{display:grid; grid-template-columns:repeat(auto-fit,minmax(190px,1fr)); gap:12px}
+kbd{font-family:ui-monospace,Consolas,monospace; font-size:12.5px; background:#f0ece1; border:1px solid var(--line); border-bottom-width:2px; border-radius:6px; padding:1px 6px; color:var(--navy)}
+footer{margin-top:22px; text-align:center; font-size:12.5px; color:var(--ink2)}
+@media (max-width:520px){
+  #app{padding:14px 11px 84px}
+  .card{padding:14px}
+  .opt{font-size:15px; padding:11px}
+  .ring{width:100px;height:100px} .ring>i{width:74px;height:74px;font-size:22px}
+  .stat{min-width:74px; padding:7px 11px}
+}
+@media (prefers-reduced-motion: reduce){ *{transition:none !important; animation:none !important} }
+@media print{ .nav,.btnrow,.topbar{display:none} .card{box-shadow:none} }
+</style>
+</head>
+<body>
+<main id="app">載入中…</main>
+<div id="live" class="sr-only" role="status" aria-live="polite"></div>
+<script>window.QUIZ_DATA = [{"id":"A1","no":1,"src":"A","category":"日常辦公與基礎詞彙","type":"mcq","stem":"在 Microsoft Word 中複製選取文字時常用哪種鍵盤快速鍵？","options":["Ctrl+V","Ctrl+C","Ctrl+X","Ctrl+P"],"answerIndex":1,"answerText":"Ctrl+C","topic":"Word 文書","explain":"「複製」是把選取的文字留下副本放到剪貼簿，快速鍵 Ctrl+C 的 C 就是 Copy。","optionNotes":["這是「貼上」，把剪貼簿已有的內容放進文件，不是複製。","","這是「剪下」，等於複製完再把原處刪除，原文會消失。","這是「列印」，直接叫出列印設定畫面。"],"answers":null,"note":""},{"id":"A2","no":2,"src":"A","category":"日常辦公與基礎詞彙","type":"mcq","stem":"MS Word 中「尋找與取代」功能的用途是什麼？","options":["調整文字的字體樣式","搜尋特定單字或短語並將其替換為其他單字或短語","將圖片插入文件中","更改頁面設定"],"answerIndex":1,"answerText":"搜尋特定單字或短語並將其替換為其他單字或短語","topic":"Word 文書","explain":"「尋找與取代」（Ctrl+H）先在「尋找」欄找出目標字，再把「取代」欄填的新字批次換掉整份文件的舊詞。","optionNotes":["改字型、字級、顏色要用「首頁」索引標籤的字體群組，不是尋找與取代。","","插入圖片是在「插入」索引標籤按「圖片」。","邊界、紙張大小與方向在「版面配置」索引標籤設定。"],"answers":null,"note":""},{"id":"A3","no":3,"src":"A","category":"日常辦公與基礎詞彙","type":"mcq","stem":"哪個指令用來撤銷 Microsoft Word 中的上一個動作？","options":["Ctrl+Z","Ctrl+Y","Ctrl+S","Ctrl+A"],"answerIndex":0,"answerText":"Ctrl+Z","topic":"Word 文書","explain":"Ctrl+Z 是「撤銷」，把上一步動作收回去；連續按可以一路往回撤銷多步。","optionNotes":["","這是「復原」，把剛撤銷的動作再還原回來，方向正好相反。","這是「儲存」檔案，與收回動作無關。","這是「全選」文件中的所有內容。"],"answers":null,"note":""},{"id":"A4","no":4,"src":"A","category":"日常辦公與基礎詞彙","type":"mcq","stem":"MS Word 中的哪個工具列可讓您變更文字的字體樣式、大小和顏色？","options":["首頁","插入","格式","樣式"],"answerIndex":0,"answerText":"首頁","topic":"Word 文書","explain":"字體、字級與字體顏色都集中在「首頁」（Home）索引標籤的「字體」群組，所以四個選項中只有「首頁」能一次改樣式、大小和顏色。","optionNotes":["","「插入」負責加物件（圖片、形狀、頁碼、符號），不管既有文字的字體格式。","功能區沒有名為「格式」的索引標籤，只有選取物件後才出現「圖片格式」等內容工具。","「樣式」是套用整組預設格式（如「標題 1」），不是逐字改顏色、字級的地方。"],"answers":null,"note":"源檔正解為「首頁」。新版 Word 的這一個索引標籤在部分介面譯作「常用」，字體設定實際位於功能區（Ribbon）的字體群組；建議課堂統一說「首頁／常用索引標籤的功能區」。"},{"id":"A5","no":5,"src":"A","category":"日常辦公與基礎詞彙","type":"mcq","stem":"MS Word 中的「項目符號」功能可以幫助您實現什麼目標？","options":["建立編號列表","將影像插入文件中","對文字套用粗體格式","為項目建立項目符號列表"],"answerIndex":3,"answerText":"為項目建立項目符號列表","topic":"Word 文書","explain":"「項目符號」會在每段前面加上 •、▪ 等符號，把內容排成沒有順序編號的清單。","optionNotes":["顯示 1、2、3 的是同一群組裡的「編號」功能，與項目符號不同。","插入影像要用「插入」索引標籤的「圖片」。","粗體是按 B 按鈕或 Ctrl+B，屬於字體格式而非列表。",""],"answers":null,"note":""},{"id":"A6","no":6,"src":"A","category":"日常辦公與基礎詞彙","type":"mcq","stem":"MS Word 中使用哪個指令將文字對齊到左右邊距？","options":["置中","調整","對齊","分散"],"answerIndex":2,"answerText":"對齊","topic":"Word 文書","explain":"同時貼齊左、右兩個邊距的做法在 Word 裡稱為「對齊」（英文 Justify，快速鍵 Ctrl+J），它會自動調整字距讓每行的兩側都對齊。","optionNotes":["「置中」只讓每行左右的留白相同，兩側都不會貼齊邊距。","功能區沒有「調整」這個對齊選項，屬於干擾詞。","","「分散」在 Word 中多指分散欄寬或分散對齊（把文字撐滿整行），與標準的左右對齊是另一種格式。"],"answers":null,"note":"源檔正解為「對齊」。這個按鈕的正式名稱是「對齊／左右對齊」（Justify），不少教材譯作「分散對齊」；本題選項把「分散」列為干擾項，評量時建議說明两者的英文都是 Justify 系詞，避免學生混淆。"},{"id":"A7","no":7,"src":"A","category":"日常辦公與基礎詞彙","type":"mcq","stem":"Microsoft PowerPoint 的哪個元件用於組織和設計簡報中的投影片？","options":["投影片放映","設計主題","投影片瀏覽","動畫面板"],"answerIndex":1,"answerText":"設計主題","topic":"PowerPoint 簡報","explain":"「設計主題」一次提供整套配色、字型與版面配置，是負責「組織並設計」整份簡報外觀的元件。","optionNotes":["放映是把簡報播放出來的動作，不负责設計。","","瀏覽視圖只用来檢視與重排順序，不會改變設計風格。","動畫面板管理單一物件的動畫順序與時間，與整體設計無關。"],"answers":null,"note":""},{"id":"A8","no":8,"src":"A","category":"日常辦公與基礎詞彙","type":"mcq","stem":"PowerPoint 中「轉化」功能的用途是什麼？","options":["為文字新增動畫","變更字體樣式","控制投影片如何從一張移動到下一張","將圖片插入簡報中"],"answerIndex":2,"answerText":"控制投影片如何從一張移動到下一張","topic":"PowerPoint 簡報","explain":"「轉化」（Transitions，一般稱「轉場」）定義上一張要怎麼換到下一張，例如淡出、推進，以及停留的時間。","optionNotes":["讓文字飛入、浮現屬於「動畫」（Animations），作用在投影片裡的單一物件。","字體樣式在「首頁」或「設計」設定，與換頁動作無關。","","插入圖片是「插入」索引標籤的工作。"],"answers":null,"note":"源檔用詞「轉化」即一般所稱的「轉場」（繁體介面多作「轉場」，簡體作「过渡」，英文 Transitions）。"},{"id":"A9","no":9,"src":"A","category":"日常辦公與基礎詞彙","type":"mcq","stem":"PowerPoint 中的哪個視圖可讓您同時查看簡報中的所有投影片，並輕鬆重新排列它們？","options":["標準視圖","投影片瀏覽視圖","閱讀視圖","大綱視圖"],"answerIndex":1,"answerText":"投影片瀏覽視圖","topic":"PowerPoint 簡報","explain":"「投影片瀏覽視圖」（Slide Sorter）把所有投影片以縮圖排滿整個畫面，拖曳縮圖就能輕鬆調整順序。","optionNotes":["標準（一般）視圖一次專注編輯一張投影片，看不到全貌。","","閱讀視圖接近全螢幕播放預覽，不適合批量重排。","大綱視圖只顯示文字標題結構，看不到版面與設計外觀。"],"answers":null,"note":""},{"id":"A10","no":10,"src":"A","category":"日常辦公與基礎詞彙","type":"mcq","stem":"文書處理軟體的主要功能是？","options":["編輯文字及排版","計算數據","製作簡報","繪圖"],"answerIndex":0,"answerText":"編輯文字及排版","topic":"檔案與軟體","explain":"文書處理軟體（如 Word、Writer）的核心工作就是輸入與編輯文字，再決定段落、字體與頁面的排版。","optionNotes":["","計算數據是試算表軟體（Excel）的主要功能。","製作簡報是 PowerPoint 這類簡報軟體。","繪圖是繪圖或影像處理軟體的工作。"],"answers":null,"note":""},{"id":"A11","no":11,"src":"A","category":"日常辦公與基礎詞彙","type":"mcq","stem":"PDF 檔案的主要特點是？","options":["跨平台且格式固定","可自由編輯","檔案大小小","只能在 Windows 開啟"],"answerIndex":0,"answerText":"跨平台且格式固定","topic":"檔案與軟體","explain":"PDF 會把字型、圖片與版面一起封裝進檔案，所以不論 Windows、macOS、手機或列印輸出，看到的版面都固定一致。","optionNotes":["","PDF 的定位是「定稿格式」，編輯需要專門工具，自由編輯反而是 Word 的特點。","為了保留字型與圖片，PDF 常比原始文件更大，「体积小」不是它的特點。","正好相反，跨平台才是 PDF 的主要優點。"],"answers":null,"note":""},{"id":"A12","no":12,"src":"A","category":"日常辦公與基礎詞彙","type":"mcq","stem":"壓縮檔案的主要目的是？","options":["加密文件","減少檔案大小","提升執行速度","防止病毒感染"],"answerIndex":1,"answerText":"減少檔案大小","topic":"檔案與軟體","explain":"壓縮（ZIP、7z）透過重複資料的編碼把檔案變小，方便儲存與上傳下載，必要時还能完整解壓縮還原。","optionNotes":["壓縮檔可以另外加密碼，但那是附加功能，不是「壓縮」的主要目的。","","壓縮檔要先解壓縮才能使用，不會讓程式跑更快。","壓縮沒有殺毒能力，帶毒檔案壓縮後依然帶毒。"],"answers":null,"note":""},{"id":"A13","no":13,"src":"A","category":"日常辦公與基礎詞彙","type":"mcq","stem":"瀏覽器的主要功能是？","options":["瀏覽網頁","編輯文件","播放遊戲","系統管理"],"answerIndex":0,"answerText":"瀏覽網頁","topic":"網路與資安","explain":"瀏覽器（Edge、Chrome）向伺服器要求網頁檔案，再把 HTML 與 CSS 渲染成你看到的畫面，主要功能就是瀏覽網頁。","optionNotes":["","編輯文件是文書處理軟體的功能。","瀏覽器能執行網頁遊戲，但那是附加用途，不是主要功能。","系統管理由作業系統與管理工具負責。"],"answers":null,"note":""},{"id":"A14","no":14,"src":"A","category":"日常辦公與基礎詞彙","type":"mcq","stem":"電子郵件軟體必須具備的功能是？","options":["收發郵件","影片剪輯","文書處理","遊戲功能"],"answerIndex":0,"answerText":"收發郵件","topic":"網路與資安","explain":"電子郵件軟體存在的意義就是收發郵件：用 SMTP 寄出、用 POP3 或 IMAP 收取，缺少這兩項就不算郵件軟體。","optionNotes":["","影片剪輯是影音軟體的功能。","文書處理屬於 Word 這類軟體；郵件軟體只是把文字放進內文，不做排版管理。","與郵件軟體無關。"],"answers":null,"note":""},{"id":"A15","no":15,"src":"A","category":"日常辦公與基礎詞彙","type":"mcq","stem":"什麼是雲端儲存服務？","options":["本機硬碟儲存","透過網路存取的遠端儲存空間","USB 隨身碟","光碟儲存"],"answerIndex":1,"answerText":"透過網路存取的遠端儲存空間","topic":"網路與資安","explain":"雲端儲存服務把檔案放在業者的遠端伺服器上，只要有網路就能從任何裝置上傳、下載與共用，本機不必留副本。","optionNotes":["本機硬碟在電腦內部，不透過網路存取，不算雲端。","","隨身碟是離線攜帶式的媒體，沒有網路同步能力。","光碟需要實體放入且多數唯讀，無法遠端存取。"],"answers":null,"note":""},{"id":"A16","no":16,"src":"A","category":"日常辦公與基礎詞彙","type":"mcq","stem":"影像處理軟體的主要功能是？","options":["文字編輯","圖片編輯與修改","影片剪輯","音樂製作"],"answerIndex":1,"answerText":"圖片編輯與修改","topic":"檔案與軟體","explain":"影像處理軟體（Photoshop、GIMP、小畫家）用來調整圖片的色彩、尺寸、裁切與合成，主要功能就是圖片編輯與修改。","optionNotes":["文字編輯是文書處理軟體的功能。","","影片剪輯處理的是動態影像與音軌，對象不是靜態圖片。","音樂製作是 DAW（音樂軟體）的工作。"],"answers":null,"note":""},{"id":"A17","no":17,"src":"A","category":"日常辦公與基礎詞彙","type":"mcq","stem":"什麼是驅動程式？","options":["操作系統","硬體控制程式","應用程式","遊戲程式"],"answerIndex":1,"answerText":"硬體控制程式","topic":"作業系統","explain":"驅動程式（Driver）是作業系統與硬體之間的翻譯層，讓系統知道該如何下指令給某個特定裝置。","optionNotes":["作業系統是整體平台，驅動程式只是它載入的一個元件。","","應用程式直接服務使用者的需求，不負責操作硬體細節。","遊戲是應用軟體的一種，與驅動程式無關。"],"answers":null,"note":""},{"id":"A18","no":18,"src":"A","category":"日常辦公與基礎詞彙","type":"mcq","stem":"從第三代電腦到第四代電腦的過渡有哪些重大進步？","options":["微處理器的使用","滑鼠的發明","個人電腦的推出","圖形使用者介面的開發"],"answerIndex":0,"answerText":"微處理器的使用","topic":"電腦演進","explain":"第四代電腦的分界點是把處理器電路整合成單一「微處理器」晶片（1971 年 Intel 4004），所以從第三代進入第四代最重大的進步就是微處理器的使用。","optionNotes":["","滑鼠是 Engelbart 在 1960 年代末展示的輸入裝置，不是世代劃分的依據。","個人電腦是微處理器出現之後才可行的「結果」，不是分類標準。","GUI 同樣是後續發展；世代劃分看的是主要電子元件。"],"answers":null,"note":""},{"id":"A19","no":19,"src":"A","category":"日常辦公與基礎詞彙","type":"mcq","stem":"下列哪一項是第五代電腦的特色？","options":["打孔卡的使用","人工智慧(AI)","真空管作為主要部件","大型主機作為主導平台"],"answerIndex":1,"answerText":"人工智慧(AI)","topic":"電腦演進","explain":"第五代電腦（自 1980 年代規劃至今）的目標就是人工智慧、平行處理與自然語言理解。","optionNotes":["打孔卡是第一代時期的輸入與儲存媒體。","","真空管是第一代電腦的特徵。","大型主機主導的是第一、第二代時期。"],"answers":null,"note":""},{"id":"A20","no":20,"src":"A","category":"日常辦公與基礎詞彙","type":"mcq","stem":"哪個組件是第二代電腦的特徵？","options":["真空管","電晶體","微處理器","積體電路"],"answerIndex":1,"answerText":"電晶體","topic":"電腦演進","explain":"第二代電腦（約 1956–1963）以「電晶體」取代真空管，體積、耗電量與發熱都大幅下降。","optionNotes":["真空管屬於第一代電腦。","","微處理器是第四代電腦的特徵。","積體電路（IC）是第三代電腦的核心元件。"],"answers":null,"note":""},{"id":"A21","no":21,"src":"A","category":"日常辦公與基礎詞彙","type":"mcq","stem":"什麼是批次檔(Batch File)？","options":["自動執行的命令集合","壓縮檔","系統檔案","臨時檔案"],"answerIndex":0,"answerText":"自動執行的命令集合","topic":"系統維護","explain":"批次檔（.bat／.cmd）把一串命令寫在純文字檔裡，讓 Windows 依序自動執行，免去重複的手動操作。","optionNotes":["","壓縮檔是 .zip 等封裝格式，內容是被壓縮的檔案，不是可執行的命令。","批次檔多由使用者自己撰寫，不屬於作業系統必備的系統檔案。","臨時檔（.tmp）是程式暫存的產物，內容沒有命令語意。"],"answers":null,"note":""},{"id":"A22","no":22,"src":"A","category":"日常辦公與基礎詞彙","type":"mcq","stem":"什麼是系統登錄檔？","options":["系統設定資料庫","使用者登入記錄","遊戲記錄檔","臨時檔案"],"answerIndex":0,"answerText":"系統設定資料庫","topic":"系統維護","explain":"系統登錄檔（Registry）是 Windows 集中儲存設定的資料庫，記錄作業系統、硬體與已安裝程式的各種選項值。","optionNotes":["","登入記錄存放在「事件轉錄器」的記錄檔裡，不是登錄檔的主要用途。","遊戲日誌是應用程式自己寫出的文字檔。","臨時檔放在 %TEMP% 目錄，與登錄資料庫無關。"],"answers":null,"note":""},{"id":"A23","no":23,"src":"A","category":"日常辦公與基礎詞彙","type":"mcq","stem":"系統還原點的功能是什麼？","options":["恢復系統至先前的狀態","清除所有檔案","更新系統","備份檔案"],"answerIndex":0,"answerText":"恢復系統至先前的狀態","topic":"系統維護","explain":"系統還原點記錄某个時點系統檔案與設定的狀態，當電腦出問題時可把「系統本身」回復到那個時間。","optionNotes":["","還原點針對系統設定與程式，不會把個人檔案清空。","更新是安裝新的修補程式，還原點是回頭走，方向相反。","還原點不保存個人文件，備份要用備份功能或複製到外部儲存裝置。"],"answers":null,"note":""},{"id":"A24","no":24,"src":"A","category":"日常辦公與基礎詞彙","type":"mcq","stem":"什麼是系統休眠？","options":["將記憶體內容儲存到硬碟並關機","關閉螢幕","關閉網路連線","暫停程式執行"],"answerIndex":0,"answerText":"將記憶體內容儲存到硬碟並關機","topic":"系統維護","explain":"休眠（Hibernate）會把 RAM 中的全部内容寫進硬碟的 hiberfil.sys，然後完全斷電；下次開機再還原回記憶體。","optionNotes":["","關閉螢幕只是停止顯示，程式仍在記憶體中執行。","斷網不等於休眠，系統仍然通電運作。","比較接近「睡眠」——資料留在 RAM、仍需要少量電力，而非寫入硬碟後關機。"],"answers":null,"note":""},{"id":"A25","no":25,"src":"A","category":"日常辦公與基礎詞彙","type":"mcq","stem":"系統更新的主要目的是？","options":["修補漏洞與改進功能","刪除檔案","清理硬碟","加速系統"],"answerIndex":0,"answerText":"修補漏洞與改進功能","topic":"系統維護","explain":"系統更新（Windows Update）派送安全性修補程式與功能改進，先修補可被攻擊的漏洞，同時加入新功能。","optionNotes":["","更新不是清理工具，不會主動刪除你的檔案。","那是「磁碟清理」或「儲存感覚」的工作。","更新的重點在安全與功能；效能偶爾還會因新增服務而短暫下降。"],"answers":null,"note":""},{"id":"A26","no":26,"src":"A","category":"日常辦公與基礎詞彙","type":"mcq","stem":"什麼是社交媒體？","options":["一種可以用來製作音樂的軟體","一種可以用來播放電影的設備","一種可以用來線上交流和分享資訊的平台","一種可以用來編輯照片的軟體"],"answerIndex":2,"answerText":"一種可以用來線上交流和分享資訊的平台","topic":"網路與資安","explain":"社交媒體（Facebook、Instagram、YouTube）讓使用者建立個人版面，在網路平台上即時交流、發文與分享資訊。","optionNotes":["那是 DAW 音樂製作軟體。","那是播放器或影音播放設備。","","那是影像處理軟體；社交媒體只是分享照片的地方。"],"answers":null,"note":""},{"id":"A27","no":27,"src":"A","category":"日常辦公與基礎詞彙","type":"mcq","stem":"什麼是網址？","options":["一種電腦遊戲","一種用於查看網頁的應用程式","一種用於發送和接收電子消息的通信方式","用於標識網頁的位址"],"answerIndex":3,"answerText":"用於標識網頁的位址","topic":"網路與資安","explain":"網址（URL）是網路資源的位置字串，例如 https://itbasic.sbs/#hardware，瀏覽器就是靠它找到該頁面。","optionNotes":["與網址完全無關，是干擾選項。","那是「瀏覽器」；網址只是你在瀏覽器列輸入的位址。","那是「電子郵件」。",""],"answers":null,"note":""},{"id":"A28","no":28,"src":"A","category":"日常辦公與基礎詞彙","type":"mcq","stem":"超文本標記語言的英文縮寫為？","options":["HTMP","HTML","HXML","HPTL"],"answerIndex":1,"answerText":"HTML","topic":"中英術語","explain":"超文本標記語言是 HyperText Markup Language，取各詞字母組成 HTML。","optionNotes":["末位應是 Language 的 L 而不是 P，正確順序是 H-T-M-L。","","混進 Markup 的 K，而且容易和 XML（另一種延伸標記語言）搞混。","缺了 Markup 的 M，字母順序也不對，沒有任何語言對應這個縮寫。"],"answers":null,"note":""},{"id":"A29","no":29,"src":"A","category":"日常辦公與基礎詞彙","type":"mcq","stem":"串接樣式表的英文縮寫為？","options":["CSS","CCS","CSL","CPS"],"answerIndex":0,"answerText":"CSS","topic":"中英術語","explain":"串接樣式表是 Cascading Style Sheet（s），縮寫取自 C-S-S 三個詞。","optionNotes":["","中間字母應是 Style 的 S，不是第二個 C。","末位应是 Sheet 的 S，不是 Language 的 L。","中間的 P 沒有對應單字，Sheet 的 S 也不只一個。"],"answers":null,"note":""},{"id":"A30","no":30,"src":"A","category":"日常辦公與基礎詞彙","type":"mcq","stem":"統一資源定位器的英文縮寫為？","options":["URP","URL","ULR","URN"],"answerIndex":1,"answerText":"URL","topic":"中英術語","explain":"統一資源定位器是 Uniform Resource Locator，縮寫 URL（U-R-L）。","optionNotes":["末位应是 Locator 的 L，不是 P。","","把 R 與 L 換了順序，正確寫法是 UnifoRm Locator 的 U-R-L。","URN 是 Uniform Resource Name（統一資源名稱），只給名稱不給位置，與「定位器」是不同的概念。"],"answers":null,"note":""},{"id":"A31","no":31,"src":"A","category":"日常辦公與基礎詞彙","type":"mcq","stem":"使用者介面的英文縮寫為？","options":["UI","UE","UP","US"],"answerIndex":0,"answerText":"UI","topic":"中英術語","explain":"使用者介面是 User Interface，兩個詞的首字母組成 UI。","optionNotes":["","第二個字母应是 Interface 的 I，不是 E。","P 沒有對應單字，與 User Interface 無關。","S 沒有對應單字；US 一般指 United States。"],"answers":null,"note":""},{"id":"A32","no":32,"src":"A","category":"日常辦公與基礎詞彙","type":"mcq","stem":"結構化查詢語言的英文縮寫為？","options":["SQP","SQL","SPL","SGL"],"answerIndex":1,"answerText":"SQL","topic":"中英術語","explain":"結構化查詢語言是 Structured Query Language，縮寫 SQL，用來向資料庫下查詢指令。","optionNotes":["末位应是 Language 的 L，不是 P。","","少了 Query 的 Q，字母順序也錯。","用 G 取代了 Query 的 Q。"],"answers":null,"note":""},{"id":"A33","no":33,"src":"A","category":"日常辦公與基礎詞彙","type":"mcq","stem":"演算法的英文為？","options":["Program","Code","Algorithm","Function"],"answerIndex":2,"answerText":"Algorithm","topic":"中英術語","explain":"「演算法」指解決問題的明確步驟序列，英文是 Algorithm。","optionNotes":["程式是把演算法寫成代碼之後的產品，不是「演算法」本身。","代碼指實際的程式文字內容。","","函式是程式裡可重複呼叫的一段區塊，屬於寫作單位而非解題步驟。"],"answers":null,"note":""},{"id":"A34","no":34,"src":"A","category":"日常辦公與基礎詞彙","type":"mcq","stem":"除錯的英文為？","options":["Testing","Debugging","Coding","Compiling"],"answerIndex":1,"answerText":"Debugging","topic":"中英術語","explain":"「除錯」是找出並修正程式中的錯誤（bug），英文 Debugging。","optionNotes":["測試用来發現問題，除錯重點在定位並修好問題。","","寫程式是開發階段，不是在修錯。","編譯是把原始碼轉成可執行檔的步驟。"],"answers":null,"note":""},{"id":"A35","no":35,"src":"A","category":"日常辦公與基礎詞彙","type":"mcq","stem":"編譯器的英文為？","options":["Interpreter","Compiler","Debugger","Editor"],"answerIndex":1,"answerText":"Compiler","topic":"中英術語","explain":"「編譯器」把整份原始碼一次翻譯成機器碼或可執行檔，英文 Compiler。","optionNotes":["直譯器逐行翻譯並立即執行，不會先產生獨立的執行檔。","","除錯器用來單步執行與觀察變數，不負責翻譯。","編輯器只是撰寫程式碼的文字環境。"],"answers":null,"note":""},{"id":"A36","no":36,"src":"A","category":"日常辦公與基礎詞彙","type":"mcq","stem":"程式設計的英文為？","options":["Programming","Coding","Development","Scripting"],"answerIndex":0,"answerText":"Programming","topic":"中英術語","explain":"「程式設計」的正式英文是 Programming；四個選項中只有它對應「設計與撰寫程式」這個學科名稱。","optionNotes":["","常與程式設計互用，但語氣偏口語，只強調「打字寫代碼」這個動作。","開發涵蓋需求分析、測試與佈署，範圍比「程式設計」大。","腳本撰寫專指寫批次檔或直譯式語言的小型程式。"],"answers":null,"note":""},{"id":"A37","no":37,"src":"A","category":"日常辦公與基礎詞彙","type":"mcq","stem":"上傳的英文為？","options":["Download","Upload","Transfer","Send"],"answerIndex":1,"answerText":"Upload","topic":"中英術語","explain":"「上傳」是把本機檔案送到網路伺服器，英文 Upload。","optionNotes":["方向相反，是把網路上的檔案抓到本機。","","傳輸泛指兩地搬移資料，不指明上傳還是下載。","發送常用於郵件或訊息，不是檔案上傳的標準說法。"],"answers":null,"note":""},{"id":"A38","no":38,"src":"A","category":"日常辦公與基礎詞彙","type":"mcq","stem":"下載的英文為？","options":["Upload","Download","Transfer","Import"],"answerIndex":1,"answerText":"Download","topic":"中英術語","explain":"「下載」是把網路上的檔案取回本機，英文 Download。","optionNotes":["是把本機檔案送出去，方向相反。","","泛指資料搬移，沒有指定方向。","匯入是把外部資料格式放進程式裡（例如匯入 CSV），不等於網路下載。"],"answers":null,"note":""},{"id":"A39","no":39,"src":"A","category":"日常辦公與基礎詞彙","type":"mcq","stem":"備份的英文為？","options":["Recovery","Backup","Archive","Storage"],"answerIndex":1,"answerText":"Backup","topic":"中英術語","explain":"「備份」是把檔案另存一份到安全位置以防遺失，英文 Backup。","optionNotes":["復原是資料遺失之後把它撈回來的動作，發生在備份之後。","","封存是長期歸檔不常使用的資料，主要目的不是災害復原。","儲存只泛指存放資料的空間。"],"answers":null,"note":""},{"id":"A40","no":40,"src":"A","category":"日常辦公與基礎詞彙","type":"mcq","stem":"加密的英文為？","options":["Decryption","Encryption","Protection","Security"],"answerIndex":1,"answerText":"Encryption","topic":"中英術語","explain":"「加密」把明文轉成無法直接閱讀的密文，英文 Encryption。","optionNotes":["這是「解密」，把密文還原成明文，方向相反。","","保護是廣泛的安全措施，不一定是數學上的加解密程序。","安全是整體概念，涵蓋密碼、權限與實體防護。"],"answers":null,"note":""},{"id":"A41","no":41,"src":"A","category":"日常辦公與基礎詞彙","type":"mcq","stem":"惡意軟體的英文為？","options":["Virus","Malware","Spyware","Adware"],"answerIndex":1,"answerText":"Malware","topic":"中英術語","explain":"Malware = malicious software，是所有「惡意軟體」的總稱，病毒、間諜軟體、勒索軟體都屬於它。","optionNotes":["病毒只是惡意軟體的一種，特徵是自我複製並感染其他檔案。","","間諜軟體專指竊取使用者資料與記錄鍵盤的那一類。","廣告軟體只是強推行銷廣告，危害程度與定義都窄於惡意軟體。"],"answers":null,"note":""},{"id":"A42","no":42,"src":"A","category":"日常辦公與基礎詞彙","type":"mcq","stem":"網路安全的英文為？","options":["Network Safety","Cybersecurity","Internet Security","Web Protection"],"answerIndex":1,"answerText":"Cybersecurity","topic":"中英術語","explain":"「網路安全／資安」的標準英文是 Cybersecurity，指保護系統、網路與資料免受網路攻擊。","optionNotes":["直譯說法，正式文件較少使用，語意偏向網路運作的穩定性。","","多出現在產品名稱上，範圍較窄，只談網際網路層面的防護。","只涵蓋網站層面的防護，不及整體資安。"],"answers":null,"note":""},{"id":"A43","no":43,"src":"A","category":"日常辦公與基礎詞彙","type":"mcq","stem":"資料的英文為？","options":["Information","Data","File","Record"],"answerIndex":1,"answerText":"Data","topic":"中英術語","explain":"「資料」是未經解讀的事實與數值，英文 Data；經過整理、有脈絡有意義的才叫 Information（資訊）。","optionNotes":["資訊是資料處理、解讀後的產出，教科書刻意區分兩者。","","檔案是資料在儲存媒體上的命名與存放單位。","記錄指資料庫中一筆完整的資料列。"],"answers":null,"note":""},{"id":"A44","no":44,"src":"A","category":"日常辦公與基礎詞彙","type":"mcq","stem":"頻寬的英文為？","options":["Speed","Bandwidth","Capacity","Range"],"answerIndex":1,"answerText":"Bandwidth","topic":"中英術語","explain":"「頻寬」指線路在單位時間內能通過的資料量，常用 Mbps 表示，英文 Bandwidth。","optionNotes":["速度多指當下實際測得的傳輸快慢，會受延遲與擁塞影響。","","容量一般指儲存空間的大小，不是線路的 throughput 上限。","範圍指無線訊號能涵蓋的距離。"],"answers":null,"note":""},{"id":"A45","no":45,"src":"A","category":"日常辦公與基礎詞彙","type":"mcq","stem":"快取的英文為？","options":["Memory","Cache","Buffer","Storage"],"answerIndex":1,"answerText":"Cache","topic":"中英術語","explain":"「快取」把常使用的資料暫存在更快的地方，下次直接取用，英文 Cache。","optionNotes":["記憶體（RAM）是硬體名稱；快取是存放在其中（或 CPU 內）的副本與機制。","","緩衝區用來平衡速度差、暫存等待處理的資料，重點不是重複使用。","儲存指硬碟等長期存放資料的空間。"],"answers":null,"note":""},{"id":"A46","no":46,"src":"A","category":"日常辦公與基礎詞彙","type":"mcq","stem":"藍芽的英文為？","options":["WiFi","Bluetooth","Infrared","NFC"],"answerIndex":1,"answerText":"Bluetooth","topic":"中英術語","explain":"「藍芽／藍牙」的英文是 Bluetooth，名字取自丹麥國王 Harald Bluetooth，屬於短距離無線技術。","optionNotes":["WiFi 是無線區域網路（IEEE 802.11），用途與距離都不同。","","紅外線需要直線對準、距離極短，是另一種技術。","近場通訊只在幾公分內感應，例如行動支付與門禁卡。"],"answers":null,"note":""},{"id":"A47","no":47,"src":"A","category":"日常辦公與基礎詞彙","type":"mcq","stem":"無線網路的英文縮寫為？","options":["WeFi","WiFi","WiRe","WeRe"],"answerIndex":1,"answerText":"WiFi","topic":"中英術語","explain":"無線網路的通用寫法是 Wi-Fi，日常縮寫成 WiFi。","optionNotes":["拼字錯誤，第一個音節是 Wi 而不是 We。","","生造詞，不是任何無線網路標準的縮寫。","生造詞，與標準縮寫無關。"],"answers":null,"note":""},{"id":"A48","no":48,"src":"A","category":"日常辦公與基礎詞彙","type":"mcq","stem":"資料庫的英文為？","options":["Data Storage","Database","Data Center","Data Warehouse"],"answerIndex":1,"answerText":"Database","topic":"中英術語","explain":"「資料庫」是 Database，指按結構長期儲存、可用查詢語言存取的一組關聯資料。","optionNotes":["資料儲存泛指存放行為與空間，沒有查詢結構的含意。","","資料中心是放置伺服器的實體機房。","資料倉庫是專供分析與決策的彙總資料庫，屬於資料庫的一個特殊種類，範圍較窄。"],"answers":null,"note":""},{"id":"A49","no":49,"src":"A","category":"日常辦公與基礎詞彙","type":"mcq","stem":"伺服器的英文為？","options":["Client","Router","Server","Gateway"],"answerIndex":2,"answerText":"Server","topic":"中英術語","explain":"「伺服器」是 Server，在網路中提供服務（網頁、檔案、列印）並回應其他電腦的請求。","optionNotes":["用戶端是發出請求的一方，角色與伺服器相反。","路由器負責在不同網路之間轉送封包，不是提供服務的電腦。","","閘道是兩個不同網路或協定之間的進入點。"],"answers":null,"note":""},{"id":"A50","no":50,"src":"A","category":"日常辦公與基礎詞彙","type":"mcq","stem":"資訊科技的英文縮寫為？","options":["IT","IS","IC","IP"],"answerIndex":0,"answerText":"IT","topic":"中英術語","explain":"「資訊科技」是 Information Technology，縮寫 IT；從事相關工作的人常稱 IT 人員。","optionNotes":["","IS 通常指 Information Systems（資訊系統），著重系統本身而非科技領域。","IC 是 Integrated Circuit（積體電路）。","IP 是 Internet Protocol（網路協定），也指 IP 位址。"],"answers":null,"note":""},{"id":"B1","no":1,"src":"B","category":"電腦硬件與作業系統","type":"mcq","stem":"哪一組全部屬於硬件？","options":["鍵盤、Windows","滑鼠、主機板","螢幕、瀏覽器","文書程式、硬碟"],"answerIndex":1,"answerText":"滑鼠、主機板","topic":"硬體","explain":"滑鼠與主機板都是看得見、摸得到的實體裝置，整組屬於硬體。","optionNotes":["鍵盤是硬體，但 Windows 是作業系統，屬於軟體。","","螢幕是硬體，瀏覽器是應用程式。","文書程式是軟體，只有硬碟是硬體，這一組混了兩種類別。"],"answers":null,"note":""},{"id":"B2","no":2,"src":"B","category":"電腦硬件與作業系統","type":"mcq","stem":"哪個零件負責執行算式的加法指令？","options":["SSD","電源供應器","RAM","中央處理器"],"answerIndex":3,"answerText":"中央處理器","topic":"硬體","explain":"加法指令由 CPU 內部的算術邏輯單元（ALU）執行，所以負責「執行運算」的零件是中央處理器。","optionNotes":["固態硬碟只負責長期儲存檔案，不會執行任何指令。","只供應電力，不參與運算。","記憶體暫存資料與指令供 CPU 取用，本身不做加法。",""],"answers":null,"note":""},{"id":"B3","no":3,"src":"B","category":"電腦硬件與作業系統","type":"mcq","stem":"CPU 和記憶體經哪個部件交換資料？","options":["主機板","機箱側板","散熱鰭片","電源線"],"answerIndex":0,"answerText":"主機板","topic":"硬體","explain":"主機板上的匯流排（bus）把 CPU 插座與記憶體插槽連接起來，兩者靠主機板傳輸資料、位址與控制訊號。","optionNotes":["","只負責支撐與遮蔽，不導電也不傳輸資料。","用來把熱帶走，與資料傳輸無關。","傳送電力而非資料。"],"answers":null,"note":""},{"id":"B4","no":4,"src":"B","category":"電腦硬件與作業系統","type":"mcq","stem":"CPU 過熱時，應優先檢查甚麼？","options":["SSD 剩餘容量","螢幕亮度","散熱器的積塵","鍵盤的接線"],"answerIndex":2,"answerText":"散熱器的積塵","topic":"硬體","explain":"灰塵會塞住散熱鰭片與風扇、阻擋氣流，是 CPU 溫度異常最常見也最容易排除的原因，所以要優先檢查。","optionNotes":["磁碟空間不足只會存不下檔案，不會讓 CPU 過熱。","只影響畫面明暗，與溫度無關。","","鍵盤是輸入裝置，出問題會表現為按鍵失靈。"],"answers":null,"note":""},{"id":"B5","no":5,"src":"B","category":"電腦硬件與作業系統","type":"mcq","stem":"哪個部件把插座的電力轉為主機所需的電力？","options":["顯示卡","電源供應器","固態硬碟","CPU 風扇"],"answerIndex":1,"answerText":"電源供應器","topic":"硬體","explain":"電源供應器（PSU）把牆壁插座的交流電轉換成主機板、CPU 與硬碟需要的低壓直流電。","optionNotes":["只負責影像運算，它自己也需要 PSU 供電。","","儲存裝置，電力同樣來自電源供應器。","只負責散熱，是耗電的裝置而不是轉換電力者。"],"answers":null,"note":""},{"id":"B6","no":6,"src":"B","category":"電腦硬件與作業系統","type":"mcq","stem":"儲存影片時顯示磁碟已滿，先查看哪項？","options":["CPU 溫度","螢幕解像度","SSD 可用空間","RAM 使用量"],"answerIndex":2,"answerText":"SSD 可用空間","topic":"硬體","explain":"「磁碟已滿」指儲存空間不足，該看的是 SSD（硬碟）的可用空間，必要時刪除或搬移檔案。","optionNotes":["過熱會降速或自動關機，不會跳出容量不足的訊息。","只影響畫面大小與清晰度。","","記憶體不足會變慢或閃退，訊息是「記憶體不足」而不是「磁碟已滿」。"],"answers":null,"note":""},{"id":"B7","no":7,"src":"B","category":"電腦硬件與作業系統","type":"mcq","stem":"要查證分頁太多是否耗盡記憶體，應看哪項？","options":["RAM 使用量","SSD 剩餘容量","CPU 溫度","螢幕更新率"],"answerIndex":0,"answerText":"RAM 使用量","topic":"硬體","explain":"瀏覽器每個分頁都佔用記憶體（RAM），在「工作管理員」的記憶體欄可以看到使用量與是否接近上限。","optionNotes":["","磁碟空間與記憶體是兩回事，容量充足也可能記憶體吃緊。","反映散熱狀況，不反映記憶體用量。","只是畫面每秒更新的次數。"],"answers":null,"note":""},{"id":"B8","no":8,"src":"B","category":"電腦硬件與作業系統","type":"mcq","stem":"哪個部件主要負責繪製遊戲的立體場景？","options":["SSD","機箱風扇","電源供應器","圖形處理器"],"answerIndex":3,"answerText":"圖形處理器","topic":"硬體","explain":"立體場景的頂點、貼圖與光影由 GPU（圖形處理器）大量平行運算，所以遊戲畫面主要靠它繪製。","optionNotes":["只負責存取檔案，不参与繪圖。","只負責排出機箱內的熱空氣。","只供應電力，無法繪製畫面。",""],"answers":null,"note":""},{"id":"B9","no":9,"src":"B","category":"電腦硬件與作業系統","type":"mcq","stem":"哪個部件用來固定和保護主機內的零件？","options":["散熱器","機箱","記憶體","顯示卡"],"answerIndex":1,"answerText":"機箱","topic":"硬體","explain":"機箱提供鎖固主機板的銅柱與各個裝置的空间，並保護內部零件不被碰撞、灰塵與手直接觸碰。","optionNotes":["只負責把 CPU 的熱帶走，不固定其他零件。","","是被安裝在機箱裡的零件，不是保護別人的結構。","負責影像輸出，同樣是被固定的零件之一。"],"answers":null,"note":""},{"id":"B10","no":10,"src":"B","category":"電腦硬件與作業系統","type":"mcq","stem":"更換獨立顯示卡時，應使用哪個插槽？","options":["PCIe 插槽","CPU 插座","記憶體插槽","M.2 插槽"],"answerIndex":0,"answerText":"PCIe 插槽","topic":"硬體","explain":"獨立顯示卡使用主機板上的 PCIe（PCI Express）插槽，只有這條匯流排提供顯示卡所需的頻寬。","optionNotes":["","Socket 只用来安裝處理器，針腳精密，硬插會損壞主機板。","DIMM 槽專供記憶體使用，規格與顯示卡不同。","只適合安裝長條形的固態硬碟或無線網路卡。"],"answers":null,"note":""},{"id":"B11","no":11,"src":"B","category":"電腦硬件與作業系統","type":"mcq","stem":"把紙本插圖輸入電腦，應使用哪種設備？","options":["印表機","喇叭","螢幕","掃描器"],"answerIndex":3,"answerText":"掃描器","topic":"硬體","explain":"掃描器把紙本圖像逐點讀取成數位檔案，是把紙本插圖「輸入」電腦的設備。","optionNotes":["方向相反，是把電腦檔案印到紙上，屬於輸出設備。","輸出聲音的設備。","顯示畫面的輸出設備。",""],"answers":null,"note":""},{"id":"B12","no":12,"src":"B","category":"電腦硬件與作業系統","type":"mcq","stem":"按下鍵盤的字母鍵時，資料往哪裏傳？","options":["主機 → 鍵盤","螢幕 → 主機","鍵盤 → 主機","鍵盤 → 滑鼠"],"answerIndex":2,"answerText":"鍵盤 → 主機","topic":"硬體","explain":"鍵盤偵測到按鍵後，把掃描碼透過 USB 等介面送給主機處理，流向是「輸入裝置 → 主機」。","optionNotes":["這是主機供電或控制指示燈的方向，不是按鍵資料的流向。","螢幕只接收畫面，不會把按鍵資料傳給主機。","","兩者都是輸入裝置，彼此不直接傳資料。"],"answers":null,"note":""},{"id":"B13","no":13,"src":"B","category":"電腦硬件與作業系統","type":"mcq","stem":"哪一組都是輸出設備？","options":["螢幕、印表機","滑鼠、印表機","鍵盤、掃描器","鍵盤、螢幕"],"answerIndex":0,"answerText":"螢幕、印表機","topic":"硬體","explain":"螢幕與印表機都把電腦處理好的結果呈現給使用者（畫面／紙本），整組都是輸出設備。","optionNotes":["","滑鼠是輸入設備，這一組混了輸入與輸出。","兩者都是輸入設備，完全沒有輸出設備。","鍵盤是輸入設備，只有螢幕是輸出設備。"],"answers":null,"note":""},{"id":"B14","no":14,"src":"B","category":"電腦硬件與作業系統","type":"mcq","stem":"把主機檔案複製到隨身碟時，資料怎樣流動？","options":["滑鼠 → 主機","隨身碟 → 主機","螢幕 → 隨身碟","主機 → 隨身碟"],"answerIndex":3,"answerText":"主機 → 隨身碟","topic":"硬體","explain":"複製時檔案由本機磁碟讀出、寫入隨身碟，資料流向是「主機 → 隨身碟」。","optionNotes":["滑鼠只送按鍵與移動訊號，不會送檔案。","這是「把隨身碟檔案複製到電腦」的方向，與本題相反。","螢幕是輸出設備，不是檔案的來源。",""],"answers":null,"note":""},{"id":"B15","no":15,"src":"B","category":"電腦硬件與作業系統","type":"mcq","stem":"哪種接線可把主機的畫面傳到螢幕？","options":["滑鼠線","HDMI 線","主機電源線","鍵盤線"],"answerIndex":1,"answerText":"HDMI 線","topic":"硬體","explain":"HDMI 線同時傳遞數位影像與聲音，是主機連接螢幕最常見的訊號線。","optionNotes":["USB 線只傳輸滑鼠的輸入訊號。","","只搬電力，不帶影像資料。","只傳鍵盤的按鍵訊號。"],"answers":null,"note":""},{"id":"B16","no":16,"src":"B","category":"電腦硬件與作業系統","type":"mcq","stem":"哪項是電腦表示資料的最小單位？","options":["Byte","KB","bit","MB"],"answerIndex":2,"answerText":"bit","topic":"資料表示","explain":"bit（位元）只能記錄 0 或 1，是電腦表示資料的最小單位；8 個 bit 才組成 1 個 Byte。","optionNotes":["1 Byte 由 8 個 bit 組成，比最小單位大了一級。","1 KB＝1024 Byte，屬於較大的儲存單位。","","1 MB＝1024 KB，比 bit 大得更多。"],"answers":null,"note":""},{"id":"B17","no":17,"src":"B","category":"電腦硬件與作業系統","type":"mcq","stem":"一盞燈代表一個位元，可用幾種狀態記錄資料？","options":["2種","4種","8種","16種"],"answerIndex":0,"answerText":"2種","topic":"資料表示","explain":"一個 bit 只有「亮／熄」兩種狀態，也就是 0 與 1，所以是 2 種（2 的 1 次方）。","optionNotes":["","4 種狀態需要 2 個 bit（2²）。","8 種狀態需要 3 個 bit（2³）。","16 種狀態需要 4 個 bit（2⁴）。"],"answers":null,"note":""},{"id":"B18","no":18,"src":"B","category":"電腦硬件與作業系統","type":"mcq","stem":"用 8 盞燈記錄 1 個 Byte，記錄 3 個 Byte 需幾盞？","options":["11 盞","24 盞","16 盞","32 盞"],"answerIndex":1,"answerText":"24 盞","topic":"資料表示","explain":"1 Byte = 8 bit，3 Byte 就是 3 × 8 = 24 個位元，因此需要 24 盞燈。","optionNotes":["把 8 與 3 直接相加的誤解；每個 Byte 都要有自己完整的 8 盞燈。","","2 Byte 才需要 16 盞。","4 Byte 才需要 32 盞。"],"answers":null,"note":""},{"id":"B19","no":19,"src":"B","category":"電腦硬件與作業系統","type":"mcq","stem":"把 01000001 最右的一位改為 0，結果是甚麼？","options":["00000001","01000010","11000001","01000000"],"answerIndex":3,"answerText":"01000000","topic":"資料表示","explain":"最右邊（最低位）由 1 改成 0、其餘位保持不動，所以 01000001 變成 01000000。","optionNotes":["這是改動了中間某位又保留最右位，等於改錯位置。","這是把最右兩位交換（也是字母 B 的編碼），不是把最右位設成 0。","這是最左（最高）位由 0 改成 1，左右方向搞反了。",""],"answers":null,"note":""},{"id":"B20","no":20,"src":"B","category":"電腦硬件與作業系統","type":"mcq","stem":"哪項屬於應用程式？","options":["Windows","iOS","文書處理程式","中央處理器"],"answerIndex":2,"answerText":"文書處理程式","topic":"作業系統","explain":"文書處理程式是让使用者直接完成工作的應用程式；Windows 與 iOS 是作業系統，中央處理器則是硬體。","optionNotes":["Windows 是作業系統，負責管理硬體與其他程式。","iOS 是蘋果手機的作業系統，不是應用程式。","","CPU 是硬體零件，完全不是軟體。"],"answers":null,"note":""},{"id":"B21","no":21,"src":"B","category":"電腦硬件與作業系統","type":"mcq","stem":"在 iPhone 上，哪個系統管理 App 的鏡頭使用權？","options":["Windows","iOS","Word","UEFI"],"answerIndex":1,"answerText":"iOS","topic":"作業系統","explain":"iPhone 上的作業系統是 iOS，由它統一管控每個 App 能否存取鏡頭、麥克風等硬體，並在設定頁讓你逐項開關。","optionNotes":["Windows 是電腦的作業系統，不會跑在 iPhone 上。","","Word 只是應用程式，只能向系統請求鏡頭，無權限管理別的 App。","UEFI 是開機韌體，只負責啟動階段的硬體檢查，不管 App 權限。"],"answers":null,"note":""},{"id":"B22","no":22,"src":"B","category":"電腦硬件與作業系統","type":"mcq","stem":"按下主機電源鍵後，哪件事最先發生？","options":["顯示桌面","載入報告","啟動文書程式","零件獲得供電"],"answerIndex":3,"answerText":"零件獲得供電","topic":"作業系統","explain":"按下電源鍵後，電源供應器先讓各個零件通電，才可能進行自檢、載入系統與顯示畫面，所以「零件獲得供電」最先發生。","optionNotes":["桌面要等作業系統完全載入後才出現，是最後面的一步。","開機階段不會自動開啟報告檔案。","應用程式要等系統與桌面就緒後才能啟動。",""],"answers":null,"note":""},{"id":"B23","no":23,"src":"B","category":"電腦硬件與作業系統","type":"mcq","stem":"開機時，UEFI 先執行哪項工作？","options":["檢查主機硬件","播放登入音樂","顯示報告首頁","啟動列印工作"],"answerIndex":0,"answerText":"檢查主機硬件","topic":"作業系統","explain":"UEFI（或 BIOS）在開機時先執行 POST 開機自我檢測，確認 CPU、記憶體、顯示與儲存裝置正常，之後才依順序載入開機檔。","optionNotes":["","音樂要等進入系統、音效驅動載入後才可能播放。","開機階段還沒有任何應用程式頁面。","列印由作業系統與驅動程式處理，UEFI 不負責。"],"answers":null,"note":""},{"id":"B24","no":24,"src":"B","category":"電腦硬件與作業系統","type":"mcq","stem":"從 SSD 啟動 Windows 時，系統核心會載入哪裏？","options":["顯示卡接口","電源供應器","RAM","機箱風扇"],"answerIndex":2,"answerText":"RAM","topic":"作業系統","explain":"存在 SSD 上的作業系統檔案必須先複製到 RAM，CPU 才能快速存取並執行，這就是「載入記憶體」。","optionNotes":["影像輸出接口只負責送畫面，不存放系統核心。","只供應電力，不會儲存程式碼。","","只負責散熱。"],"answers":null,"note":""},{"id":"B25","no":25,"src":"B","category":"電腦硬件與作業系統","type":"mcq","stem":"在 SSD 開啟報告時，系統用甚麼找出該檔案？","options":["螢幕亮度","檔名和資料夾","CPU 溫度","滑鼠的型號"],"answerIndex":1,"answerText":"檔名和資料夾","topic":"檔案與軟體","explain":"檔案系統靠「路徑」定位檔案，也就是資料夾的層級加上檔名與副檔名，所以系統用檔名和資料夾找出該檔案。","optionNotes":["顯示設定與檔案位置無關。","","溫度不影響檔案搜尋。","輸入裝置的型號與檔案存放位置無關。"],"answers":null,"note":""},{"id":"B26","no":26,"src":"B","category":"電腦硬件與作業系統","type":"mcq","stem":"再次開啟報告時，哪種情況可省去重讀 SSD？","options":["資料仍在 RAM 快取","螢幕仍然亮着","滑鼠仍指向檔名","印表機仍然開着"],"answerIndex":0,"answerText":"資料仍在 RAM 快取","topic":"作業系統","explain":"會把剛用過的資料留一份在 RAM 的快取裡，只要還在快取中就直接讀記憶體，不必再跑一遍較慢的 SSD。","optionNotes":["","螢幕亮不亮與是否重讀檔案無關。","指標位置不影響系統的讀取決策。","印表機是否在線上，與檔案讀取速度無關。"],"answers":null,"note":""},{"id":"B27","no":27,"src":"B","category":"電腦硬件與作業系統","type":"mcq","stem":"哪項工作主要由作業系統負責？","options":["繪製報告封面","把交流電變直流電","分配記憶體給程式","把墨粉印到紙上"],"answerIndex":2,"answerText":"分配記憶體給程式","topic":"作業系統","explain":"作業系統的核心工作包含行程管理與記憶體配置，負責決定每個程式能用多少 RAM，並在程式結束時收回。","optionNotes":["封面內容由文書或設計軟體繪製。","這是電源供應器的硬體工作。","","這是印表機的實體列印動作。"],"answers":null,"note":""},{"id":"B28","no":28,"src":"B","category":"電腦硬件與作業系統","type":"mcq","stem":"Windows 透過甚麼控制特定型號的印表機？","options":["報告的檔名","螢幕的接線","文件的字型","印表機驅動程式"],"answerIndex":3,"answerText":"印表機驅動程式","topic":"作業系統","explain":"不同型號的印表機指令不同，Windows 要靠廠商提供的「印表機驅動程式」把通用的列印請求翻譯成該機型聽得懂的語言。","optionNotes":["檔名只影響檔案尋找，與硬體控制無關。","接線決定能否顯示畫面，不影響印表機控制。","字型影響輸出外觀，但真正控制設備的是驅動程式。",""],"answers":null,"note":""},{"id":"B29","no":29,"src":"B","category":"電腦硬件與作業系統","type":"mcq","stem":"哪種情況顯示電腦正在進行多工處理？","options":["播歌時編輯報告","先關機再開機","按一次電源鍵","把一張紙放入紙匣"],"answerIndex":0,"answerText":"播歌時編輯報告","topic":"作業系統","explain":"一邊播放音樂、一邊編輯報告，代表兩個以上的程式同時向前推進，正是多工處理的現象。","optionNotes":["","這是依序發生的兩件事，不是同時執行多個程式。","單一硬件事件，沒有多個程式並行。","只是補充印表機耗材，與電腦並行處理無關。"],"answers":null,"note":""},{"id":"B30","no":30,"src":"B","category":"電腦硬件與作業系統","type":"mcq","stem":"要判斷軟件是否開源，應查看哪項？","options":["下載費用","安裝檔大小","支援的螢幕尺寸","原始碼及授權條款"],"answerIndex":3,"answerText":"原始碼及授權條款","topic":"檔案與軟體","explain":"「開源」的關鍵在於能否取得原始碼，以及授權條款是否允許查看、修改與再散布，所以這兩項都要查。","optionNotes":["免費不等於開源（免費軟體可能閉源），開源軟體也可能收費。","檔案大小只反映程式碼與資源的體積，與授權無關。","那是系統需求規格，與是否開放原始碼無關。",""],"answers":null,"note":""},{"id":"B31","no":31,"src":"B","category":"電腦硬件與作業系統","type":"blank","stem":"安裝記憶體時，應把金手指上的＿＿＿對準插槽的凸位，才可正確插入。","options":["缺口"],"answerIndex":0,"answerText":"缺口","topic":"硬體","explain":"記憶體金手指上有一個「缺口」，與插槽的凸位一一對應，物理上就防止你反向或插錯插槽。","optionNotes":[""],"answers":["缺口","凹槽"],"note":""},{"id":"B32","no":32,"src":"B","category":"電腦硬件與作業系統","type":"blank","stem":"散熱器上有許多薄薄的金屬片，稱為散熱＿＿＿，用來增加與空氣接觸的面積。","options":["鰭片"],"answerIndex":0,"answerText":"鰭片","topic":"硬體","explain":"這些薄薄的金屬片稱為散熱「鰭片」，把同一塊體積分成許多薄片，大幅增加與空氣接觸的面積、帶走更多熱。","optionNotes":[""],"answers":["鰭片","散熱鰭片"],"note":""},{"id":"B33","no":33,"src":"B","category":"電腦硬件與作業系統","type":"blank","stem":"安裝散熱器時，可在它與 CPU 的接觸面塗上＿＿＿，幫助傳熱。","options":["導熱膏"],"answerIndex":0,"answerText":"導熱膏","topic":"硬體","explain":"導熱膏能填補 CPU 表面與散熱器底面之間肉眼看不到的微小空氣縫隙，讓熱傳導更直接。","optionNotes":[""],"answers":["導熱膏","散熱膏","導熱矽脂","導熱硅脂"],"note":""},{"id":"B34","no":34,"src":"B","category":"電腦硬件與作業系統","type":"blank","stem":"主機因停電而關閉時，暫存在＿＿＿內而尚未儲存的修改通常會消失。","options":["RAM"],"answerIndex":0,"answerText":"RAM","topic":"硬體","explain":"RAM 是暫存性記憶體，一旦斷電內容就消失；所以停電時尚未存檔的修改會不見，這正是必須存檔到 SSD 的原因。","optionNotes":[""],"answers":["RAM","隨機記憶體"],"note":""},{"id":"B35","no":35,"src":"B","category":"電腦硬件與作業系統","type":"blank","stem":"教材中一端有固定孔的長條形 SSD，裝在主機板上標示為＿＿＿的插槽。","options":["M.2"],"answerIndex":0,"answerText":"M.2","topic":"硬體","explain":"一端有螺絲固定孔的長條形固態硬碟（2280 規格）就是插在主機板的 M.2 插槽上，直接平躺鎖住。","optionNotes":[""],"answers":["M.2"],"note":""},{"id":"B36","no":36,"src":"B","category":"電腦硬件與作業系統","type":"blank","stem":"電源供應器面向插座的一端接收交流電，輸出給主機零件的是＿＿＿電。","options":["直流"],"answerIndex":0,"answerText":"直流","topic":"硬體","explain":"電源供應器輸入的是插座的交流電（AC），輸出給主機板與各零件的是低壓直流電（DC）。","optionNotes":[""],"answers":["直流","直流電","DC"],"note":""},{"id":"B37","no":37,"src":"B","category":"電腦硬件與作業系統","type":"blank","stem":"獨立顯示卡上的圖形處理器負責運算影像，其英文縮寫是＿＿＿。","options":["GPU"],"answerIndex":0,"answerText":"GPU","topic":"硬體","explain":"Graphics Processing Unit 縮寫為 GPU，也就是顯示卡上負責影像運算的圖形處理器。","optionNotes":[""],"answers":["GPU"],"note":""},{"id":"B38","no":38,"src":"B","category":"電腦硬件與作業系統","type":"blank","stem":"這台電腦沒有獨立顯示卡，仍能輸出畫面，因為 CPU 內建了＿＿＿晶片。","options":["內置顯示"],"answerIndex":0,"answerText":"內置顯示","topic":"硬體","explain":"許多 CPU 內部整合了顯示晶片，即使沒有獨立顯示卡，也能透過主機板的影音接口輸出畫面。","optionNotes":[""],"answers":["內置顯示","內建顯示","整合顯示","整合式顯示","內建顯示晶片","內置顯示晶片"],"note":"源檔答案為「內置顯示」，同義說法有「內建顯示」「整合式顯示」，這些同義寫法已列入可接受答案；但「顯示晶片」是另一個層級的零件、iGPU 等英文縮寫在本題不計為正確。"},{"id":"B39","no":39,"src":"B","category":"電腦硬件與作業系統","type":"blank","stem":"器材清單上寫着「Mouse」。要移動畫面上的指標，請取出這項設備，其中文名稱是＿＿＿。","options":["滑鼠"],"answerIndex":0,"answerText":"滑鼠","topic":"中英術語","explain":"Mouse 的中文名是「滑鼠」，用来移動螢幕上的指標並點擊選取。","optionNotes":[""],"answers":["滑鼠","鼠标","滑標"],"note":""},{"id":"B40","no":40,"src":"B","category":"電腦硬件與作業系統","type":"blank","stem":"技術員請你接上「Keyboard」來輸入報告標題。這項設備的中文名稱是＿＿＿。","options":["鍵盤"],"answerIndex":0,"answerText":"鍵盤","topic":"中英術語","explain":"Keyboard 的中文名是「鍵盤」，是最主要的文字輸入設備。","optionNotes":[""],"answers":["鍵盤","键盘"],"note":""},{"id":"B41","no":41,"src":"B","category":"電腦硬件與作業系統","type":"blank","stem":"隨身碟使用通用序列匯流排（Universal Serial Bus）傳送檔案，此連接標準簡稱＿＿＿。","options":["USB"],"answerIndex":0,"answerText":"USB","topic":"中英術語","explain":"Universal Serial Bus 取首字母縮寫為 USB，是外接裝置最通用的序列匯流排標準。","optionNotes":[""],"answers":["USB"],"note":""},{"id":"B42","no":42,"src":"B","category":"電腦硬件與作業系統","type":"blank","stem":"若亮燈代表 1，熄燈代表 0，從左到右依次為「熄、亮、亮、熄」，便記作＿＿＿。","options":["0110"],"answerIndex":0,"answerText":"0110","topic":"資料表示","explain":"亮＝1、熄＝0，從左到右「熄、亮、亮、熄」就是 0、1、1、0，合寫成 0110。","optionNotes":[""],"answers":["0110","0b0110"],"note":""},{"id":"B43","no":43,"src":"B","category":"電腦硬件與作業系統","type":"blank","stem":"31 位同學各記錄 1 個 bit，再加上老師的 1 個 bit，合共是＿＿＿個 Byte。","options":["4"],"answerIndex":0,"answerText":"4","topic":"資料表示","explain":"31 + 1 = 32 個 bit；1 Byte = 8 bit，32 ÷ 8 = 4 個 Byte。","optionNotes":[""],"answers":["4","四","四個"],"note":""},{"id":"B44","no":44,"src":"B","category":"電腦硬件與作業系統","type":"blank","stem":"字母 A 和 B 的編碼分別為 01000001 和 01000010。比較兩者，共有＿＿＿個位元不同。","options":["2"],"answerIndex":0,"answerText":"2","topic":"資料表示","explain":"01000001 與 01000010 只有最後兩位互換（01↔10），因此共有 2 個位元不同。","optionNotes":[""],"answers":["2","二","兩","兩個"],"note":""},{"id":"B45","no":45,"src":"B","category":"電腦硬件與作業系統","type":"blank","stem":"開機時，CPU 先執行儲存在主機板晶片上的開機程式。這類內置程式統稱為＿＿＿。","options":["韌體"],"answerIndex":0,"answerText":"韌體","topic":"作業系統","explain":"燒錄在主機板晶片上的內置程式稱為「韌體」（firmware），UEFI／BIOS 就是最典型的韌體。","optionNotes":[""],"answers":["韌體","韌体","固件"],"note":""},{"id":"B46","no":46,"src":"B","category":"電腦硬件與作業系統","type":"blank","stem":"Windows 和 iOS 都能管理硬件，讓使用者執行應用程式。這一類軟件稱為＿＿＿。","options":["作業系統"],"answerIndex":0,"answerText":"作業系統","topic":"作業系統","explain":"能管理硬體資源、並讓應用程式在其上運作的軟件就是「作業系統」（OS），Windows 與 iOS 都是。","optionNotes":[""],"answers":["作業系統","操作系统","操作系統","OS"],"note":""},{"id":"B47","no":47,"src":"B","category":"電腦硬件與作業系統","type":"blank","stem":"重開報告時，Windows 可重用留在 RAM 的資料副本。這種暫存機制稱為＿＿＿。","options":["快取"],"answerIndex":0,"answerText":"快取","topic":"作業系統","explain":"把用過的資料副本暫存在較快的地方以便重用，這種機制稱為「快取」（cache）。","optionNotes":[""],"answers":["快取","緩存","快取記憶體"],"note":""},{"id":"B48","no":48,"src":"B","category":"電腦硬件與作業系統","type":"blank","stem":"列印報告時，驅動程式把列印指令交給＿＿＿，由這台設備在紙上印出文字。","options":["印表機"],"answerIndex":0,"answerText":"印表機","topic":"硬體","explain":"驅動程式把列印指令送給「印表機」這台輸出設備，由它在紙上印出文字與圖片。","optionNotes":[""],"answers":["印表機","打印機","列印機"],"note":""},{"id":"B49","no":49,"src":"B","category":"電腦硬件與作業系統","type":"blank","stem":"某文書程式容許使用者依授權查看、修改和分享原始碼，這類軟件稱為＿＿＿軟件。","options":["開源"],"answerIndex":0,"answerText":"開源","topic":"檔案與軟體","explain":"依授權可讓使用者查看、修改與分享原始碼的軟體稱為「開源」（open source）軟件。","optionNotes":[""],"answers":["開源","开源","開放原始碼","開放源碼"],"note":""},{"id":"B50","no":50,"src":"B","category":"電腦硬件與作業系統","type":"blank","stem":"同一部電腦一邊播放音樂，一邊讓學生編輯報告。作業系統的這項能力稱為＿＿＿處理。","options":["多工"],"answerIndex":0,"answerText":"多工","topic":"作業系統","explain":"同一部電腦同時執行音樂播放與文件編輯，這種能力稱為「多工」處理（multitasking）。","optionNotes":[""],"answers":["多工","多任务","多工處理"],"note":""}];</script>
+<script>/* ============================================================================
+   判題核心（UMD）：瀏覽器掛 window.QUIZ_JUDGE，node 可 require 做單測
+   ============================================================================ */
+(function (root, factory) {
+  if (typeof module === "object" && module.exports) module.exports = factory();
+  else root.QUIZ_JUDGE = factory();
+})(typeof window !== "undefined" ? window : globalThis, function () {
+  "use strict";
+
+  // 比對前一律正規化：去空白、全形轉半形、小寫、去標點
+  var JUNK = " ＿_.,、，。;；:：!！?？\"'“”‘’()（）[]【】{}-+/~·＊*｜\\";
+
+  function norm(s) {
+    var t = String(s == null ? "" : s).trim().toLowerCase();
+    t = t.replace(/[\uFF01-\uFF5E]/g, function (c) {
+      return String.fromCharCode(c.charCodeAt(0) - 0xFEE0);
+    });
+    t = t.replace(/[\u3000]/g, "");
+    var out = "";
+    for (var i = 0; i < t.length; i++) if (JUNK.indexOf(t[i]) < 0) out += t[i];
+    return out;
+  }
+
+  function digitsOf(s) {
+    var m = String(s == null ? "" : s).match(/[0-9]+(?:\.[0-9]+)?/g);
+    return m ? m.join("") : "";
+  }
+
+  // 填空判題：完全相符 → 純數字相符 → 長別名的前後綴包含（近似）
+  function gradeBlank(q, raw) {
+    var al = (q && q.answers && q.answers.length) ? q.answers : [q && q.answerText];
+    var n = norm(raw);
+    if (!n) return { ok: false, empty: true };
+    var i;
+    for (i = 0; i < al.length; i++) if (norm(al[i]) === n) return { ok: true, via: "exact" };
+
+    var digitAlias = [];
+    for (i = 0; i < al.length; i++) {
+      var na = norm(al[i]);
+      if (/^[0-9]+$/.test(na)) digitAlias.push(na);
+    }
+    if (digitAlias.length) {
+      var d = digitsOf(raw);
+      if (d && digitAlias.indexOf(d) >= 0) return { ok: true, via: "number" };
+    }
+    for (i = 0; i < al.length; i++) {
+      var a2 = norm(al[i]);
+      if (a2.length < 2) continue;
+      if (/^[0-9]+$/.test(a2)) continue;          // 純數字答案只走嚴格比對（完全相符或抽位數相符）
+      if (!hasAscii(a2)) continue;                // 純中文答案只接受別名表中的寫法，避免尾部贅字被誤判
+      if (n.length < a2.length) continue;
+      if (a2.length + 6 < n.length) continue;
+      // 近似：答案出现在開頭或結尾，且多出來的部分不能是連寫的英文字母，
+      // 否則 "BIOS"／"iOS" 會被「OS」、"usbx" 會被「USB」這類尾巴誤收。
+      var extra = null;
+      if (n.indexOf(a2) === 0) extra = n.slice(a2.length);
+      else if (n.lastIndexOf(a2) === n.length - a2.length) extra = n.slice(0, n.length - a2.length);
+      if (extra !== null && !/[a-z]/i.test(extra)) return { ok: true, via: "near" };
+    }
+    return { ok: false };
+  }
+
+  function hasAscii(s) {
+    for (var i = 0; i < s.length; i++) {
+      var c = s.charCodeAt(i);
+      if (c >= 32 && c <= 126) return true;
+    }
+    return false;
+  }
+
+  // 選擇題：map[顯示順序] = 原始索引
+  function mcqCorrect(map, answerIndex, pickedDisp) {
+    if (pickedDisp == null || pickedDisp < 0) return null;
+    return map[pickedDisp] === answerIndex;
+  }
+  function correctDisplayIndex(map, answerIndex) {
+    return map.indexOf(answerIndex);
+  }
+
+  return {
+    norm: norm,
+    digitsOf: digitsOf,
+    gradeBlank: gradeBlank,
+    mcqCorrect: mcqCorrect,
+    correctDisplayIndex: correctDisplayIndex
+  };
+});
+</script>
+<script>/* ============================================================================
+   ITBasic 答題測試 —— 單頁 App（無外部相依、無 fetch、無 CDN）
+   資料由 build.cjs 注入 window.QUIZ_DATA（源自 quiz-data.json + content.cjs）
+   ============================================================================ */
+(function () {
+  "use strict";
+
+  var DATA = window.QUIZ_DATA || [];
+  var BY_ID = {};
+  DATA.forEach(function (q) { BY_ID[q.id] = q; });
+  var SRC_NAME = { A: "日常辦公與基礎詞彙", B: "電腦硬件與作業系統" };
+  var TOPICS = [];
+  DATA.forEach(function (q) { if (TOPICS.indexOf(q.topic) < 0) TOPICS.push(q.topic); });
+
+  var K = {
+    ses: "itbasic.quiz.session.v1",
+    his: "itbasic.quiz.history.v1",
+    wrong: "itbasic.quiz.wrong.v1",
+    who: "itbasic.quiz.who.v1"
+  };
+
+  var app = document.getElementById("app");
+  var live = document.getElementById("live");
+  var screen = "start";      // start | quiz | result | bank | history
+  var S = null;              // 目前 session
+  var D = draftDefault();    // 開始畫面表單
+  var who = load(K.who, { name: "", sid: "" });
+  var revFilter = "all";     // all | wrong | marks
+  var timerId = null;
+  var bankQuery = "";
+
+  // ------------------------------------------------------------ 工具
+  function $(id) { return document.getElementById(id); }
+  function esc(s) {
+    return String(s == null ? "" : s)
+      .replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;");
+  }
+  function load(key, fallback) {
+    try { var v = localStorage.getItem(key); return v ? JSON.parse(v) : fallback; }
+    catch (e) { return fallback; }
+  }
+  function save(key, val) {
+    try { localStorage.setItem(key, JSON.stringify(val)); return true; }
+    catch (e) { return false; }
+  }
+  function drop(key) { try { localStorage.removeItem(key); } catch (e) { } }
+  function shuffle(arr) {
+    var a = arr.slice();
+    for (var i = a.length - 1; i > 0; i--) {
+      var j = Math.floor(Math.random() * (i + 1));
+      var t = a[i]; a[i] = a[j]; a[j] = t;
+    }
+    return a;
+  }
+  function letter(i) { return String.fromCharCode(65 + i); }
+  function pad(n) { return (n < 10 ? "0" : "") + n; }
+  function fmtClock(sec) {
+    sec = Math.max(0, Math.round(sec));
+    var h = Math.floor(sec / 3600), m = Math.floor((sec % 3600) / 60), s = sec % 60;
+    return (h ? h + ":" : "") + pad(m) + ":" + pad(s);
+  }
+  function fmtDate(ts) {
+    var d = new Date(ts);
+    return d.getFullYear() + "-" + pad(d.getMonth() + 1) + "-" + pad(d.getDate()) +
+      " " + pad(d.getHours()) + ":" + pad(d.getMinutes());
+  }
+  function say(msg) { if (live) live.textContent = msg; }
+
+  // ------------------------------------------------------------ 判題（共用 judge.cjs）
+  var J = window.QUIZ_JUDGE;
+  function norm(s) { return J.norm(s); }
+  function gradeBlank(q, raw) { return J.gradeBlank(q, raw); }
+
+  // ------------------------------------------------------------ 計分
+  function picked(id) { return S && S.answers[id] ? S.answers[id] : null; }
+  function isCorrect(id) {
+    var q = BY_ID[id], a = picked(id);
+    if (!a) return null;
+    if (q.type === "mcq") {
+      if (a.picked == null) return null;
+      return J.mcqCorrect(S.maps[id], q.answerIndex, a.picked);
+    }
+    if (!String(a.text || "").trim()) return null;
+    return gradeBlank(q, a.text).ok;
+  }
+  function answeredCount() {
+    var n = 0;
+    S.order.forEach(function (id) { if (isCorrect(id) !== null) n++; });
+    return n;
+  }
+  function tally() {
+    var r = { ok: 0, no: 0, none: 0, mark: 0, byTopic: {} };
+    S.order.forEach(function (id) {
+      var q = BY_ID[id], c = isCorrect(id);
+      if (!r.byTopic[q.topic]) r.byTopic[q.topic] = { total: 0, ok: 0, no: 0, none: 0 };
+      r.byTopic[q.topic].total++;
+      if (S.marks[id]) r.mark++;
+      if (c === true) { r.ok++; r.byTopic[q.topic].ok++; }
+      else if (c === false) { r.no++; r.byTopic[q.topic].no++; }
+      else { r.none++; r.byTopic[q.topic].none++; }
+    });
+    r.score = S.order.length ? Math.round((r.ok / S.order.length) * 1000) / 10 : 0;
+    return r;
+  }
+
+  // ------------------------------------------------------------ 錯題本
+  function wrongBook() { return load(K.wrong, {}); }
+  function bumpWrong(id, right) {
+    var w = wrongBook();
+    if (right) { if (w[id]) { w[id].right = (w[id].right || 0) + 1; } }
+    else { w[id] = { n: (w[id] ? w[id].n : 0) + 1, right: w[id] ? w[id].right : 0, ts: Date.now() }; }
+    save(K.wrong, w);
+  }
+  function wrongIds() {
+    var w = wrongBook();
+    return Object.keys(w).filter(function (id) { return BY_ID[id] && !w[id].right; })
+      .sort(function (a, b) { return (w[b].n || 1) - (w[a].n || 1); });
+  }
+
+  // ------------------------------------------------------------ 建立 session
+  function draftDefault() {
+    return {
+      src: "all", type: "all", topics: [], count: 0,
+      mode: "practice", shuffleQ: true, shuffleO: true, timed: false
+    };
+  }
+  function poolOf(d) {
+    return DATA.filter(function (q) {
+      if (d.src !== "all" && q.src !== d.src) return false;
+      if (d.type !== "all" && q.type !== d.type) return false;
+      if (d.topics.length && d.topics.indexOf(q.topic) < 0) return false;
+      return true;
+    }).map(function (q) { return q.id; });
+  }
+  function cfgLabel(cfg, n) {
+    var s = cfg.mode === "practice" ? "練習模式" : "考試模式";
+    s += "・" + n + " 題";
+    if (cfg.src !== "all") s += "・" + SRC_NAME[cfg.src];
+    if (cfg.type !== "all") s += "・" + (cfg.type === "mcq" ? "選擇題" : "填空題");
+    if (cfg.topics.length === 1) s += "・" + cfg.topics[0];
+    else if (cfg.topics.length > 1) s += "・" + cfg.topics.length + " 個考點";
+    return s;
+  }
+  function newSession(cfg, ids) {
+    var pool = ids.slice();
+    if (cfg.shuffleQ) pool = shuffle(pool);
+    if (cfg.count && cfg.count < pool.length) pool = pool.slice(0, cfg.count);
+    var maps = {};
+    pool.forEach(function (id) {
+      var q = BY_ID[id], idx = [];
+      for (var i = 0; i < q.options.length; i++) idx.push(i);
+      if (cfg.shuffleO && q.type === "mcq" && idx.length > 2) idx = shuffle(idx);
+      maps[id] = idx;
+    });
+    var limit = (cfg.mode === "exam" && cfg.timed) ? Math.max(300, pool.length * 45) : 0;
+    return {
+      cfg: cfg, order: pool, maps: maps, answers: {}, marks: {},
+      i: 0, startedAt: Date.now(), deadline: limit ? Date.now() + limit * 1000 : 0,
+      limitSec: limit, done: false, label: cfgLabel(cfg, pool.length),
+      submitted: null
+    };
+  }
+  function saveSession() {
+    if (!S) { drop(K.ses); return; }
+    var slim = {
+      cfg: S.cfg, order: S.order, maps: S.maps, answers: S.answers, marks: S.marks,
+      i: S.i, startedAt: S.startedAt, deadline: S.deadline, limitSec: S.limitSec,
+      done: S.done, label: S.label, submitted: S.submitted
+    };
+    save(K.ses, slim);
+  }
+  function restoreSession() {
+    var raw = load(K.ses, null);
+    if (!raw || !raw.order || !raw.order.length) return null;
+    for (var i = raw.order.length - 1; i >= 0; i--) if (!BY_ID[raw.order[i]]) raw.order.splice(i, 1);
+    if (!raw.order.length) return null;
+    raw.answers = raw.answers || {}; raw.marks = raw.marks || {}; raw.maps = raw.maps || {};
+    if (!raw.i) raw.i = 0;
+    return raw;
+  }
+  function startTimerIfNeeded() {
+    if (timerId) { clearInterval(timerId); timerId = null; }
+    if (S && !S.done && S.deadline) {
+      timerId = setInterval(function () {
+        if (!S || S.done || !S.deadline) return;
+        if (Date.now() >= S.deadline) {
+          S.deadline = 0;
+          say("時間到，已自動交卷");
+          finishExam(true);
+        } else {
+          var t = $("timer");
+          if (t) {
+            var left = Math.round((S.deadline - Date.now()) / 1000);
+            t.textContent = "剩 " + fmtClock(left);
+            if (left <= 60) t.classList.add("low");
+          }
+        }
+      }, 1000);
+    }
+  }
+
+  // ------------------------------------------------------------ 開始畫面
+  function renderStart() {
+    var pool = poolOf(D);
+    var n = D.count ? Math.min(D.count, pool.length) : pool.length;
+    var resume = load(K.ses, null);
+    var canResume = resume && resume.order && resume.order.length && !resume.done;
+    var wb = wrongIds();
+
+    var h = "";
+    h += topbarHTML("ITBasic 答題測試");
+    if (canResume) {
+      h += '<div class="card tight" style="border-color:var(--amber2);background:#fff9ec">'
+        + '<b>有一組尚未完成的作答：</b>' + esc(resume.label || "")
+        + '（第 ' + (Math.min(resume.i + 1, resume.order.length)) + '/' + resume.order.length + ' 題）'
+        + '<div class="btnrow" style="margin-top:9px">'
+        + '<button class="btn primary" data-act="resume">繼續作答</button>'
+        + '<button class="btn ghost" data-act="drop-session">放棄這組</button></div></div>';
+    }
+    h += '<div class="card hero"><h1>ITBasic 100 題答題測試</h1>'
+      + '<p class="sub">兩份題庫共 ' + DATA.length + ' 題（' + SRC_NAME.A + ' '
+      + DATA.filter(function (q) { return q.src === "A"; }).length + ' 題、'
+      + SRC_NAME.B + ' ' + DATA.filter(function (q) { return q.src === "B"; }).length +
+      ' 題，含 ' + DATA.filter(function (q) { return q.type === "blank"; }).length + ' 題填空）。每題都有正解原因與四個選項逐項點評。</p>'
+      + '<p class="sub">成績只存在這一台電腦的瀏覽器裡，換機即丟；離開前記得匯出 CSV。</p></div>';
+
+    h += '<div class="card">';
+    h += chipGroup("題目來源", [
+      { v: "all", t: "全部", n: DATA.length },
+      { v: "A", t: SRC_NAME.A, n: DATA.filter(function (q) { return q.src === "A"; }).length },
+      { v: "B", t: SRC_NAME.B, n: DATA.filter(function (q) { return q.src === "B"; }).length }
+    ], D.src, "f-src");
+
+    h += chipGroup("題型", [
+      { v: "all", t: "全部", n: DATA.length },
+      { v: "mcq", t: "選擇題", n: DATA.filter(function (q) { return q.type === "mcq"; }).length },
+      { v: "blank", t: "填空題", n: DATA.filter(function (q) { return q.type === "blank"; }).length }
+    ], D.type, "f-type");
+
+    h += '<div class="group"><div class="label">考點（可多選，不選＝全部）</div><div class="chips">';
+    TOPICS.forEach(function (tp) {
+      var on = D.topics.indexOf(tp) >= 0;
+      h += '<button class="chip amber" data-act="f-topic" data-v="' + esc(tp) + '" aria-pressed="' + on + '">'
+        + esc(tp) + '<span class="n">' + DATA.filter(function (q) { return q.topic === tp; }).length + '</span></button>';
+    });
+    h += '</div></div>';
+
+    var counts = [10, 20, 30, 50, 0];
+    h += '<div class="group"><div class="label">題數</div><div class="chips">';
+    counts.forEach(function (c) {
+      h += '<button class="chip" data-act="f-count" data-v="' + c + '" aria-pressed="' + (D.count === c) + '">'
+        + (c ? c + " 題" : "全部（" + pool.length + " 題）") + '</button>';
+    });
+    h += '</div></div>';
+
+    h += chipGroup("作答模式", [
+      { v: "practice", t: "練習模式（選完立即看解釋）" },
+      { v: "exam", t: "考試模式（作答中不給對錯，交卷才算分）" }
+    ], D.mode, "f-mode");
+
+    h += '<div class="group"><div class="label">選項</div>';
+    h += switchRow("shuffleQ", "隨機題目順序", D.shuffleQ);
+    h += switchRow("shuffleO", "隨機選項順序（修掉源檔正解過度集中在 B 的問題）", D.shuffleO);
+    if (D.mode === "exam") h += switchRow("timed", "倒數計時（約每題 45 秒）", D.timed);
+    h += '</div>';
+
+    h += '<div class="btnrow" style="margin-top:6px">'
+      + '<button class="btn primary" data-act="start">開始作答（' + n + ' 題）</button>'
+      + (wb.length ? '<button class="btn" data-act="redo-wrong">重練錯題（' + wb.length + ' 題）</button>' : "")
+      + '<button class="btn ghost" data-act="bank">題庫一覽</button>'
+      + '<button class="btn ghost" data-act="history">歷次成績</button>'
+      + '<button class="btn ghost" data-act="shortcuts">鍵盤快速鍵</button>'
+      + '</div>';
+    h += '<p class="hint" style="margin-top:10px">目前篩選結果：' + pool.length + ' 題可選，將抽出 ' + n + ' 題。'
+      + (pool.length === 0 ? "（此組合沒有題目，請調整篩選）" : "") + '</p>';
+    h += '</div>';
+
+    h += '<div class="card"><h2>本機記錄</h2>';
+    var his = load(K.his, []);
+    h += '<div class="kv"><span>歷次作答 <b>' + his.length + '</b> 筆</span>'
+      + '<span>錯題本 <b>' + wb.length + '</b> 題</span></div>';
+    h += '<div class="field" style="margin-top:10px"><label for="who-name">姓名／學號（選填，只存在本機、會寫入 CSV）</label>'
+      + '<div class="cols2"><input id="who-name" data-inp="who-name" type="text" placeholder="姓名" value="' + esc(who.name || "") + '">'
+      + '<input id="who-sid" data-inp="who-sid" type="text" placeholder="學號" value="' + esc(who.sid || "") + '"></div></div>';
+    h += '<div class="btnrow" style="margin-top:12px">'
+      + '<button class="btn danger" data-act="clear-data">清除本機記錄（成績／錯題／續答）</button></div>';
+    h += '</div>';
+    h += '<footer>题目來源：export_mc_261214_50 兩份 question.txt・共 ' + DATA.length + ' 題・離線可作答</footer>';
+    return h;
+  }
+  function chipGroup(label, items, value, act) {
+    var h = '<div class="group"><div class="label">' + esc(label) + '</div><div class="chips">';
+    items.forEach(function (it) {
+      h += '<button class="chip" data-act="' + act + '" data-v="' + esc(it.v) + '" aria-pressed="' + (value === it.v) + '">'
+        + esc(it.t) + (it.n != null ? '<span class="n">' + it.n + '</span>' : "") + '</button>';
+    });
+    return h + '</div></div>';
+  }
+  function switchRow(key, txt, on) {
+    return '<label class="switch"><input type="checkbox" data-act="f-tg" data-v="' + key + '"'
+      + (on ? " checked" : "") + '><span>' + esc(txt) + '</span></label>';
+  }
+  function topbarHTML(title, right) {
+    return '<div class="topbar"><div class="brand"><span class="dot"></span>' + esc(title) + '</div>'
+      + '<div class="spacer"></div>' + (right || "") + '</div>';
+  }
+
+  // ------------------------------------------------------------ 作答畫面
+  function renderQuiz() {
+    var id = S.order[S.i], q = BY_ID[id], a = picked(id);
+    var practice = S.cfg.mode === "practice";
+    var revealed = practice && !!a;
+    var correct = isCorrect(id);
+    var rightIdx = q.answerIndex;
+
+    var h = "";
+    var right = '<span class="pill">' + (S.cfg.mode === "practice" ? "練習" : "考試") + '</span>';
+    right += '<span class="pill">' + (S.i + 1) + ' / ' + S.order.length + '</span>';
+    if (S.deadline) right += '<span class="pill timer" id="timer">剩 ' + fmtClock((S.deadline - Date.now()) / 1000) + '</span>';
+    else right += '<span class="pill timer" id="timer" title="沒有開倒數，這裡顯示已用時間">已用 ' + fmtClock((Date.now() - S.startedAt) / 1000) + '</span>';
+    h += topbarHTML("ITBasic 答題測試", right);
+    h += '<div class="bar"><i style="width:' + Math.round((answeredCount() / S.order.length) * 100) + '%"></i></div>';
+
+    h += '<div class="card">';
+    h += '<div class="meta"><span class="tag src">' + esc(SRC_NAME[q.src]) + " #" + q.no + '</span>'
+      + '<span class="tag">' + esc(q.topic) + '</span>'
+      + '<span class="tag ans">' + (q.type === "mcq" ? "四選一" : "填充題") + '</span>'
+      + (S.marks[id] ? '<span class="tag" style="background:#fff7e3;border-color:#eddcb4;color:#8a6100">已標記不確定</span>' : "")
+      + '</div>';
+    h += '<div class="stem" id="stem">' + esc(q.stem) + '</div>';
+
+    if (q.type === "mcq") {
+      h += '<div class="opts" role="group" aria-label="選項">';
+      S.maps[id].forEach(function (origIdx, dispIdx) {
+        var cls = "opt", badge = "";
+        if (!revealed && a && a.picked === dispIdx) cls += " sel";
+        if (revealed) {
+          if (origIdx === rightIdx) { cls += " correct"; badge = "正解"; }
+          else if (a && a.picked === dispIdx) { cls += " wrong"; badge = "你選的"; }
+        }
+        var noteHtml = "";
+        if (revealed && origIdx !== rightIdx && q.optionNotes && q.optionNotes[origIdx]) {
+          noteHtml = '<span class="why">' + esc(q.optionNotes[origIdx]) + '</span>';
+        }
+        h += '<button class="' + cls + '" data-act="pick" data-i="' + dispIdx + '"' + (revealed ? " disabled" : "") + '>'
+          + '<span class="letter">' + letter(dispIdx) + '</span>'
+          + '<span class="tx">' + esc(q.options[origIdx]) + noteHtml + '</span>'
+          + (badge ? '<span class="badge">' + badge + '</span>' : "") + '</button>';
+      });
+      h += '</div>';
+    } else {
+      var val = a && a.text != null ? a.text : "";
+      var stateCls = revealed ? (correct ? "ok" : "bad") : "";
+      h += '<div class="fill"><input type="text" id="blank-inp" data-inp="blank-inp" class="' + stateCls + '"'
+        + (revealed ? ' readonly' : "") + ' autocomplete="off" autocapitalize="characters" spellcheck="false"'
+        + ' placeholder="請填入答案（亦可使用同義詞）" value="' + esc(val) + '" aria-label="填空答案"></div>';
+      if (revealed) {
+        h += '<div class="opts" style="margin-top:10px"><div class="opt' + (correct ? " correct" : " wrong") + '">'
+          + '<span class="letter">答</span><span class="tx">' + esc(q.answerText)
+          + (q.answers && q.answers.length > 1
+            ? '<span class="why">可接受答案：' + esc(q.answers.join("、")) + '</span>' : "") + '</span>'
+          + '<span class="badge">' + (correct ? "答對" : "正解") + '</span></div></div>';
+      } else {
+        h += '<div class="btnrow" style="margin-top:10px"><button class="btn blue" data-act="blank-go">'
+          + (S.cfg.mode === "practice" ? "確認並看解釋" : "記錄答案") + '</button>'
+          + '<span class="hint">也可以在輸入框內按 Enter</span></div>';
+      }
+    }
+
+    if (revealed) h += feedbackHTML(q, correct, a);
+    h += '</div>'; // card
+
+    // 底部導覽
+    h += '<div class="nav"><div class="btnrow">'
+      + '<button class="btn ghost" data-act="prev"' + (S.i === 0 ? " disabled" : "") + '>上一題</button>'
+      + '<button class="btn ghost' + (S.marks[id] ? " primary" : "") + '" data-act="mark">'
+      + (S.marks[id] ? "取消標記" : "標記不確定") + '</button>';
+    if (S.cfg.mode === "exam") {
+      h += '<button class="btn ghost" data-act="map">題號總覽</button>';
+      h += '<span class="spacer" style="flex:1"></span>';
+      var un = S.order.length - answeredCount();
+      if (S.i >= S.order.length - 1) {
+        h += '<button class="btn dark" data-act="finish">交卷（尚未作答 ' + un + ' 題）</button>';
+      } else {
+        h += '<button class="btn primary" data-act="next">下一題</button>';
+      }
+    } else {
+      h += '<span class="spacer" style="flex:1"></span>';
+      if (S.i >= S.order.length - 1) h += '<button class="btn dark" data-act="finish">看成績</button>';
+      else h += '<button class="btn primary" data-act="next"' + (a ? "" : " disabled") + '>下一題</button>';
+    }
+    h += '<button class="btn ghost" data-act="home" title="作答進度已自動暫存，回開始畫面後可按「繼續作答」">回開始</button>';
+    h += '</div></div>';
+    return h;
+  }
+  function feedbackHTML(q, correct, a) {
+    var cls = correct ? "good" : "bad";
+    var head = correct ? "答對了" : (a && a.text === "" ? "未作答" : "答錯");
+    var h = '<div class="fb ' + cls + '" role="status">';
+    h += '<div class="verdict"><span>' + (correct ? "✔" : "✖") + '</span><span>' + head + '</span>'
+      + '<span class="spacer" style="flex:1"></span><small>' + esc(q.topic) + '</small></div>';
+    h += '<div class="why"><b>' + esc(q.type === "mcq" ? letter(q.answerIndex) + ". " + q.answerText : "正解：" + q.answerText)
+      + '</b>　' + esc(q.explain) + '</div>';
+    if (q.type === "blank") {
+      h += '<div class="why" style="margin-top:6px"><small>你答：' + esc(a ? a.text : "") + '</small></div>';
+    }
+    h += '</div>';
+    if (q.note) h += '<div class="teach"><b>老師備註</b>　' + esc(q.note) + '</div>';
+    return h;
+  }
+
+  // ------------------------------------------------------------ 成績畫面
+  function renderResult() {
+    var r = S.submitted || tally();
+    var usedSec = Math.round(((S.finishedAt || Date.now()) - S.startedAt) / 1000);
+    var h = "";
+    h += topbarHTML("ITBasic 答題測試", '<span class="pill">' + esc(S.label) + '</span>');
+    h += '<div class="card"><div class="score">'
+      + '<div class="ring" style="--p:' + r.score + '"><i>' + r.score + '</i></div>'
+      + '<div><h2>' + (r.score >= 60 ? "完成作答" : "完成作答，建議重練錯題") + '</h2>'
+      + '<div class="stats">'
+      + stat(r.ok, "答對") + stat(r.no, "答錯") + stat(r.none, "未答")
+      + stat(S.order.length, "總題數") + stat(fmtClock(usedSec), "用時")
+      + '</div></div></div>';
+    h += '<div class="btnrow" style="margin-top:14px">'
+      + '<button class="btn primary" data-act="again">以相同設定再練一輪</button>'
+      + '<button class="btn" data-act="home">回開始畫面</button>'
+      + (r.no + r.none > 0 ? '<button class="btn" data-act="redo-wrong">重練錯題（' + wrongIds().length + ' 題）</button>' : "")
+      + '<button class="btn" data-act="export-score">匯出成績 CSV</button>'
+      + '<button class="btn" data-act="export-detail">匯出逐題 CSV</button>'
+      + '</div></div>';
+
+    // 考點統計
+    h += '<div class="card"><h2>考點表現</h2><table><thead><tr><th>考點</th><th class="num">題數</th>'
+      + '<th class="num">答對</th><th class="num">答錯</th><th class="num">未答</th><th class="num">正確率</th></tr></thead><tbody>';
+    Object.keys(r.byTopic).sort(function (a, b) {
+      return r.byTopic[b].total - r.byTopic[a].total;
+    }).forEach(function (tp) {
+      var t = r.byTopic[tp];
+      var pr = t.total ? Math.round((t.ok / t.total) * 100) : 0;
+      h += '<tr><td>' + esc(tp) + '</td><td class="num">' + t.total + '</td><td class="num">' + t.ok
+        + '</td><td class="num">' + t.no + '</td><td class="num">' + t.none + '</td><td class="num">' + pr + '%</td></tr>';
+    });
+    h += '</tbody></table></div>';
+
+    // 姓名欄（供 CSV）
+    h += '<div class="card tight"><div class="cols2">'
+      + '<div class="field"><label for="r-name">姓名（寫入 CSV，僅存本機）</label>'
+      + '<input id="r-name" data-inp="who-name" type="text" value="' + esc(who.name || "") + '"></div>'
+      + '<div class="field"><label for="r-sid">學號</label>'
+      + '<input id="r-sid" data-inp="who-sid" type="text" value="' + esc(who.sid || "") + '"></div>'
+      + '</div></div>';
+
+    var listIds = S.order.filter(function (id) {
+      if (revFilter === "wrong") return isCorrect(id) === false;
+      if (revFilter === "none") return isCorrect(id) === null;
+      if (revFilter === "marks") return !!S.marks[id];
+      return true;
+    });
+    h += '<div class="card"><h2>逐題解釋（' + listIds.length + ' 題）</h2>';
+    h += '<div class="chips" style="margin-bottom:12px">'
+      + fchip("all", "全部 " + S.order.length) + fchip("wrong", "只看錯題 " + r.no)
+      + fchip("none", "未作答 " + r.none)
+      + fchip("marks", "只看標記 " + r.mark) + '</div>';
+    if (!listIds.length) h += '<div class="empty">這個篩選下沒有題目。</div>';
+    listIds.forEach(function (id) { h += reviewHTML(id); });
+    h += '</div>';
+    h += '<footer>資料只存在此瀏覽器；換電腦或清除資料後不會保留。</footer>';
+    return h;
+  }
+  function fchip(v, t) {
+    return '<button class="chip" data-act="f-rev" data-v="' + v + '" aria-pressed="' + (revFilter === v) + '">' + esc(t) + '</button>';
+  }
+  function stat(v, label) {
+    return '<div class="stat"><b>' + v + '</b><span>' + esc(label) + '</span></div>';
+  }
+  function reviewHTML(id) {
+    var q = BY_ID[id], c = isCorrect(id), a = picked(id);
+    var cls = c === true ? "ok" : (c === false ? "no" : "skip");
+    var h = '<div class="rev ' + cls + '">';
+    h += '<div class="rh"><b>' + esc(q.src + q.no) + '</b><span>' + esc(SRC_NAME[q.src]) + '</span>'
+      + '<span>' + esc(q.topic) + '</span><span>' + (q.type === "mcq" ? "選擇題" : "填空題") + '</span>'
+      + '<span>' + (c === true ? "✔ 答對" : c === false ? "✖ 答錯" : "— 未答") + '</span>'
+      + (S.marks[id] ? '<span>🔶 曾標記</span>' : "") + '</div>';
+    h += '<div class="stem2">' + esc(q.stem) + '</div>';
+    if (q.type === "mcq") {
+      var disp = S.maps[id], youPos = a && a.picked != null ? a.picked : -1;
+      var youOrig = youPos >= 0 ? disp[youPos] : -1;
+      var corrPos = J.correctDisplayIndex(disp, q.answerIndex);
+      if (youOrig >= 0) h += '<div class="line' + (c ? "" : " you") + '">你的答案：' + letter(youPos) + ". " + esc(q.options[youOrig]) + '</div>';
+      h += '<div class="line right">正解：' + letter(corrPos) + ". " + esc(q.answerText) + '</div>';
+      h += '<div class="line">' + esc(q.explain) + '</div>';
+      h += '<div style="margin-top:6px">';
+      disp.forEach(function (oi, di) {
+        if (oi === q.answerIndex) return;
+        h += '<div class="line"><b>' + letter(di) + '.</b> ' + esc(q.options[oi])
+          + ' — ' + esc(q.optionNotes && q.optionNotes[oi] ? q.optionNotes[oi] : "") + '</div>';
+      });
+      h += '</div>';
+    } else {
+      h += '<div class="line' + (c ? "" : " you") + '">你答：' + esc(a && a.text ? a.text : "（未作答）") + '</div>';
+      h += '<div class="line right">可接受答案：' + esc((q.answers && q.answers.length ? q.answers.join("、") : q.answerText)) + '</div>';
+      h += '<div class="line">' + esc(q.explain) + '</div>';
+    }
+    if (q.note) h += '<div class="teach"><b>老師備註</b>　' + esc(q.note) + '</div>';
+    return h + '</div>';
+  }
+
+  // ------------------------------------------------------------ 題庫一覽 / 歷次成績
+  function renderBank() {
+    var q0 = norm(bankQuery);
+    var rows = DATA.filter(function (q) {
+      if (!q0) return true;
+      return norm(q.stem + " " + q.options.join(" ") + " " + q.topic + " " + q.id).indexOf(q0) >= 0;
+    });
+    var h = topbarHTML("題庫一覽", '<span class="pill">' + rows.length + ' / ' + DATA.length + ' 題</span>');
+    h += '<div class="card"><div class="btnrow"><button class="btn" data-act="home">回開始畫面</button>'
+      + '<input type="text" id="bank-q" data-inp="bank-q" placeholder="搜尋題幹／選項／考點" value="' + esc(bankQuery) + '" style="flex:1;min-width:180px;font:inherit;padding:8px 11px;border:1.5px solid var(--line);border-radius:10px"></div>';
+    h += '<p class="hint" style="margin-top:8px">本表以<b>源檔原始順序</b>呈現（不受作答時洗牌影響），給老師核對答案用。</p></div>';
+    h += '<div class="card"><table><thead><tr><th>編號</th><th>考點</th><th>題目</th><th>正解</th></tr></thead><tbody>';
+    rows.forEach(function (q) {
+      var ans = q.type === "mcq"
+        ? letter(q.answerIndex) + ". " + esc(q.answerText)
+        : esc((q.answers || [q.answerText]).slice(0, 3).join("／"));
+      h += '<tr><td>' + esc(q.src + q.no) + '</td><td>' + esc(q.topic) + '</td><td>' + esc(q.stem)
+        + '</td><td>' + ans + '</td></tr>';
+    });
+    h += '</tbody></table></div>';
+    return h;
+  }
+  function renderHistory() {
+    var his = load(K.his, []);
+    var h = topbarHTML("歷次成績", '<span class="pill">' + his.length + ' 筆</span>');
+    h += '<div class="card"><div class="btnrow">'
+      + '<button class="btn" data-act="home">回開始畫面</button>'
+      + '<button class="btn" data-act="export-score-all">匯出全部成績 CSV</button>'
+      + '<button class="btn danger" data-act="clear-history">清除歷次成績</button></div></div>';
+    h += '<div class="card">';
+    if (!his.length) h += '<div class="empty">還沒有記錄。完成一組作答後就會出現在這裡。</div>';
+    else {
+      h += '<table><thead><tr><th>時間</th><th>組合</th><th class="num">得分</th><th class="num">對/錯/未答</th><th class="num">用時</th><th>姓名</th><th></th></tr></thead><tbody>';
+      his.slice().reverse().forEach(function (e, ri) {
+        var idx = his.length - 1 - ri;
+        h += '<tr><td>' + fmtDate(e.ts) + '</td><td>' + esc(e.label) + '</td>'
+          + '<td class="num">' + e.score + '</td><td class="num">' + e.ok + "/" + e.no + "/" + e.none + '</td>'
+          + '<td class="num">' + fmtClock(e.sec) + '</td><td>' + esc(e.name || "") + '</td>'
+          + '<td><button class="btn sm ghost" data-act="del-history" data-v="' + idx + '">刪除</button></td></tr>';
+      });
+      h += '</tbody></table>';
+    }
+    h += '</div>';
+    return h;
+  }
+
+  // ------------------------------------------------------------ 交卷 / 記錄
+  function commitHistory(r) {
+    var his = load(K.his, []);
+    his.push({
+      ts: Date.now(), label: S.label, mode: S.cfg.mode, score: r.score,
+      ok: r.ok, no: r.no, none: r.none, mark: r.mark, total: S.order.length,
+      sec: Math.round(((S.finishedAt || Date.now()) - S.startedAt) / 1000),
+      name: who.name || "", sid: who.sid || "", ids: S.order.slice()
+    });
+    if (his.length > 200) his = his.slice(his.length - 200);
+    save(K.his, his);
+  }
+  function finishExam(auto) {
+    var un = S.order.length - answeredCount();
+    if (!auto && un > 0) {
+      if (!window.confirm("還有 " + un + " 題未作答，未作答計為答錯。確定交卷？")) return;
+    }
+    S.done = true;
+    S.finishedAt = Date.now();
+    var r = tally();
+    S.submitted = r;
+    S.order.forEach(function (id) { bumpWrong(id, isCorrect(id) === true); });
+    commitHistory(r);
+    revFilter = r.no ? "wrong" : "all";
+    stopTimer();
+    saveSession();
+    screen = "result";
+    paint();
+    say("交卷完成，得分 " + r.score + " 分，答對 " + r.ok + " 題");
+    window.scrollTo(0, 0);
+  }
+  function stopTimer() { if (timerId) { clearInterval(timerId); timerId = null; } }
+
+  // ------------------------------------------------------------ CSV
+  function toCSV(rows) {
+    return "\uFEFF" + rows.map(function (r) {
+      return r.map(function (c) {
+        c = String(c == null ? "" : c);
+        return /[",\n]/.test(c) ? '"' + c.replace(/"/g, '""') + '"' : c;
+      }).join(",");
+    }).join("\r\n");
+  }
+  function download(name, text) {
+    try {
+      var blob = new Blob([text], { type: "text/csv;charset=utf-8" });
+      var url = URL.createObjectURL(blob);
+      var a = document.createElement("a");
+      a.href = url; a.download = name;
+      document.body.appendChild(a); a.click();
+      setTimeout(function () { document.body.removeChild(a); URL.revokeObjectURL(url); }, 500);
+      return true;
+    } catch (e) { return false; }
+  }
+  function stamp() {
+    var d = new Date();
+    return d.getFullYear() + pad(d.getMonth() + 1) + pad(d.getDate()) + "-" + pad(d.getHours()) + pad(d.getMinutes());
+  }
+  function exportScore(all) {
+    var rows = [["時間", "模式", "組合", "題數", "答對", "答錯", "未答", "得分", "用時(秒)", "姓名", "學號"]];
+    var his = all ? load(K.his, []) : load(K.his, []).filter(function (e) { return e.ts >= (S ? S.finishedAt || 0 : 0) - 1; });
+    if (!all && !his.length) his = load(K.his, []).slice(-1);
+    his.forEach(function (e) {
+      rows.push([fmtDate(e.ts), e.mode === "exam" ? "考試" : "練習", e.label, e.total, e.ok, e.no, e.none, e.score, e.sec, e.name || "", e.sid || ""]);
+    });
+    return download("itbasic-quiz-score-" + stamp() + ".csv", toCSV(rows));
+  }
+  function exportDetail() {
+    if (!S) return false;
+    var rows = [["編號", "來源", "考點", "題型", "題目", "你的答案", "正解", "結果", "曾標記"]];
+    S.order.forEach(function (id) {
+      var q = BY_ID[id], a = picked(id), c = isCorrect(id);
+      var disp = S.maps[id], youText = "", rightText = q.answerText;
+      if (q.type === "mcq") {
+        var youOrig = a && a.picked != null ? disp[a.picked] : -1;
+        youText = youOrig >= 0 ? letter(a.picked) + ". " + q.options[youOrig] : "";
+        rightText = letter(disp.indexOf(q.answerIndex)) + ". " + q.answerText;
+      } else {
+        youText = a && a.text ? a.text : "";
+      }
+      rows.push([q.src + q.no, SRC_NAME[q.src], q.topic, q.type === "mcq" ? "選擇" : "填空",
+        q.stem, youText, rightText, c === true ? "答對" : c === false ? "答錯" : "未答",
+        S.marks[id] ? "是" : ""]);
+    });
+    if (who.name || who.sid) rows.unshift(["姓名", who.name || "", "學號", who.sid || ""]);
+    return download("itbasic-quiz-detail-" + stamp() + ".csv", toCSV(rows));
+  }
+
+  // ------------------------------------------------------------ 事件
+  // 注意：彈窗（題號總覽／快速鍵）掛在 document.body 而非 #app 內，
+  // 所以委派要綁在 document，否則彈窗裡的「關閉／跳題／直接交卷」會失效。
+  document.addEventListener("click", function (ev) {
+    var t = ev.target.closest("[data-act]");
+    if (!t) return;
+    var act = t.getAttribute("data-act"), v = t.getAttribute("data-v");
+    switch (act) {
+      case "f-src": D.src = v; paint(); break;
+      case "f-type": D.type = v; paint(); break;
+      case "f-count": D.count = Number(v); paint(); break;
+      case "f-mode": D.mode = v; paint(); break;
+      case "f-topic":
+        var i = D.topics.indexOf(v);
+        if (i < 0) D.topics.push(v); else D.topics.splice(i, 1);
+        paint(); break;
+      case "f-tg": D[v] = !D[v]; paint(); break;
+      case "start": {
+        var ids = poolOf(D);
+        if (!ids.length) { window.alert("這個篩選組合下沒有題目。"); break; }
+        S = newSession(JSON.parse(JSON.stringify(D)), ids);
+        screen = "quiz"; saveSession(); startTimerIfNeeded(); paint();
+        window.scrollTo(0, 0); break;
+      }
+      case "redo-wrong": {
+        var w = wrongIds();
+        if (!w.length) { window.alert("錯題本是空的。"); break; }
+        var cfg = JSON.parse(JSON.stringify(D));
+        cfg.count = 0; cfg.src = "all"; cfg.type = "all"; cfg.topics = [];
+        S = newSession(cfg, w);
+        screen = "quiz"; saveSession(); startTimerIfNeeded(); paint();
+        window.scrollTo(0, 0); break;
+      }
+      case "resume": {
+        var rs = restoreSession();
+        if (rs) { S = rs; screen = rs.done ? "result" : "quiz"; if (!rs.done) startTimerIfNeeded(); paint(); }
+        break;
+      }
+      case "drop-session": drop(K.ses); paint(); break;
+      case "pick": {
+        var id0 = S.order[S.i], q0 = BY_ID[id0];
+        if (S.cfg.mode === "practice" && picked(id0)) break;  // 練習模式揭曉後鎖定
+        S.answers[id0] = { picked: Number(t.getAttribute("data-i")) };
+        if (S.cfg.mode === "practice") {
+          var ok0 = isCorrect(id0);
+          bumpWrong(id0, ok0 === true);
+          say(ok0 ? "答對了" : "答錯，正解是 " + letter(q0.answerIndex));
+          saveSession();
+        } else saveSession();
+        paint(); break;
+      }
+      case "blank-go": {
+        var inp = $("blank-inp");
+        var id1 = S.order[S.i];
+        S.answers[id1] = { text: inp ? inp.value : "" };
+        if (S.cfg.mode === "practice") {
+          var c1 = isCorrect(id1);
+          bumpWrong(id1, c1 === true);
+          say(c1 ? "答對了" : "答錯");
+        } else if (S.i < S.order.length - 1) S.i++;
+        saveSession(); paint(); break;
+      }
+      case "prev": if (S.i > 0) { S.i--; saveSession(); paint(); } break;
+      case "next": if (S.i < S.order.length - 1) { S.i++; saveSession(); paint(); } break;
+      case "goto": S.i = Number(v); saveSession(); paint(); break;
+      case "mark": {
+        var id2 = S.order[S.i];
+        if (S.marks[id2]) delete S.marks[id2]; else S.marks[id2] = 1;
+        saveSession(); paint(); break;
+      }
+      case "map": openMap(); break;
+      case "close": closeOverlay(); break;
+      case "finish":
+        if (S.cfg.mode === "practice") {
+          S.done = true; S.finishedAt = Date.now(); S.submitted = tally();
+          commitHistory(S.submitted);
+          revFilter = S.submitted.no ? "wrong" : "all";
+          stopTimer(); saveSession(); screen = "result"; paint(); window.scrollTo(0, 0);
+        } else finishExam(false);
+        break;
+      case "f-rev": revFilter = v; paint(); break;
+      case "again": {
+        var cfg2 = JSON.parse(JSON.stringify(S.cfg));
+        var ids2 = cfg2.mode === "practice" ? poolOf(cfg2) : S.order.slice();
+        if (!ids2.length) ids2 = poolOf(cfg2);
+        S = newSession(cfg2, ids2);
+        screen = "quiz"; saveSession(); startTimerIfNeeded(); paint(); window.scrollTo(0, 0); break;
+      }
+      case "home": stopTimer(); screen = "start"; paint(); window.scrollTo(0, 0); break;
+      case "bank": screen = "bank"; paint(); break;
+      case "history": screen = "history"; paint(); break;
+      case "del-history": {
+        var his = load(K.his, []); his.splice(Number(v), 1); save(K.his, his); paint(); break;
+      }
+      case "clear-history":
+        if (window.confirm("確定刪除本機全部歷次成績？（錯題本不會被刪除）")) { save(K.his, []); paint(); }
+        break;
+      case "export-score": if (!exportScore(false)) window.alert("此環境無法下載檔案，請改用瀏覽器選單另存網頁。"); break;
+      case "export-score-all": if (!exportScore(true)) window.alert("此環境無法下載檔案。"); break;
+      case "export-detail": if (!exportDetail()) window.alert("此環境無法下載檔案。"); break;
+      case "clear-data":
+        if (window.confirm("將清除：歷次成績、錯題本、尚未完成的作答、姓名學號。確定？")) {
+          drop(K.his); drop(K.wrong); drop(K.ses); drop(K.who);
+          who = { name: "", sid: "" }; S = null; screen = "start"; paint();
+          say("已清除本機記錄");
+        }
+        break;
+      case "shortcuts": openShortcuts(); break;
+    }
+  });
+
+  app.addEventListener("change", function (ev) {
+    var t = ev.target;
+    if (t.getAttribute && t.getAttribute("data-act") === "f-tg") {
+      D[t.getAttribute("data-v")] = t.checked; paint();
+    }
+  });
+  app.addEventListener("input", function (ev) {
+    var t = ev.target, k = t.getAttribute && t.getAttribute("data-inp");
+    if (k === "who-name") { who.name = t.value; save(K.who, who); }
+    if (k === "who-sid") { who.sid = t.value; save(K.who, who); }
+    if (k === "bank-q") { bankQuery = t.value; var p = t.selectionStart; paint(); var n = $("bank-q"); if (n) { n.focus(); try { n.setSelectionRange(p, p); } catch (e) { } } }
+    if (k === "blank-inp") { var id = S.order[S.i]; S.answers[id] = { text: t.value }; saveSession(); }
+  });
+
+  function openMap() {
+    var wrap = document.createElement("div");
+    wrap.className = "overlay"; wrap.id = "ovl";
+    var h = '<div class="panel"><button class="btn sm x" data-act="close">關閉</button><h2>題號總覽</h2>'
+      + '<p class="hint">藍灰＝已作答、白＝未作答、🔶＝已標記不確定；綠／紅只在交卷後顯示。</p><div class="grid">';
+    S.order.forEach(function (id, i) {
+      var cls = "qbtn";
+      if (isCorrect(id) !== null) cls += " done";
+      if (S.marks[id]) cls += " mk";
+      if (i === S.i) cls += " cur";
+      h += '<button class="' + cls + '" data-act="goto" data-v="' + i + '">' + (i + 1) + '</button>';
+    });
+    h += '</div><div class="btnrow end" style="margin-top:14px">'
+      + '<button class="btn dark" data-act="finish">直接交卷</button></div></div>';
+    wrap.innerHTML = h;
+    wrap.addEventListener("click", function (e) { if (e.target === wrap) closeOverlay(); });
+    document.body.appendChild(wrap);
+  }
+  function openShortcuts() {
+    var wrap = document.createElement("div");
+    wrap.className = "overlay"; wrap.id = "ovl";
+    wrap.innerHTML = '<div class="panel"><button class="btn sm x" data-act="close">關閉</button><h2>鍵盤快速鍵</h2>'
+      + '<table><tbody>'
+      + row("<kbd>1</kbd>–<kbd>4</kbd> 或 <kbd>A</kbd>–<kbd>D</kbd>", "選擇該選項（考試模式）／揭曉（練習模式）")
+      + row("<kbd>Enter</kbd>", "確認填空答案、進到下一題")
+      + row("<kbd>←</kbd> / <kbd>→</kbd>", "上一題 / 下一題")
+      + row("<kbd>M</kbd>", "標記這一題不確定")
+      + row("<kbd>G</kbd>", "開起題號總覽")
+      + row("<kbd>?</kbd>", "顯示這個說明")
+      + row("<kbd>Esc</kbd>", "關閉彈出視窗")
+      + '</tbody></table></div>';
+    wrap.addEventListener("click", function (e) { if (e.target === wrap) closeOverlay(); });
+    document.body.appendChild(wrap);
+    function row(a, b) { return "<tr><td>" + a + "</td><td>" + esc(b) + "</td></tr>"; }
+  }
+  function closeOverlay() { var o = $("ovl"); if (o) o.remove(); }
+
+  document.addEventListener("keydown", function (e) {
+    if (e.key === "Escape") { closeOverlay(); return; }
+    if (e.key === "?" || (e.shiftKey && e.key === "/")) { openShortcuts(); e.preventDefault(); return; }
+    if (screen !== "quiz" || !S || S.done) return;
+    var tag = (e.target.tagName || "").toLowerCase();
+    var typing = tag === "input" || tag === "textarea";
+    var id = S.order[S.i], q = BY_ID[id], a = picked(id);
+    var practice = S.cfg.mode === "practice", revealed = practice && !!a;
+
+    if (e.key === "Enter") {
+      if (q.type === "blank" && !revealed) { e.preventDefault(); doBlank(); }
+      else if (!typing) { e.preventDefault(); goNext(); }
+      return;
+    }
+    if (typing) return;
+    var k = e.key.toLowerCase();
+    if ((k === "arrowright" || k === "n")) { e.preventDefault(); goNext(); return; }
+    if (k === "arrowleft" || k === "p") { e.preventDefault(); if (S.i > 0) { S.i--; saveSession(); paint(); } return; }
+    if (k === "m") { toggleMark(); return; }
+    if (k === "g") { openMap(); return; }
+    var idx = -1;
+    if (["1", "2", "3", "4"].indexOf(k) >= 0) idx = Number(k) - 1;
+    else if (["a", "b", "c", "d"].indexOf(k) >= 0) idx = k.charCodeAt(0) - 97;
+    if (idx >= 0 && idx < q.options.length) {
+      e.preventDefault();
+      if (q.type === "mcq" && !revealed) {
+        S.answers[id] = { picked: idx };
+        if (practice) { var ok = isCorrect(id); bumpWrong(id, ok === true); say(ok ? "答對了" : "答錯"); }
+        saveSession(); paint();
+      }
+    }
+  });
+  function goNext() {
+    if (S.i < S.order.length - 1) { S.i++; saveSession(); paint(); var st = $("stem"); if (st) st.focus && st.focus(); }
+  }
+  function doBlank() {
+    var inp = $("blank-inp"), id = S.order[S.i];
+    S.answers[id] = { text: inp ? inp.value : "" };
+    if (S.cfg.mode === "practice") { var c = isCorrect(id); bumpWrong(id, c === true); say(c ? "答對了" : "答錯"); }
+    else if (S.i < S.order.length - 1) S.i++;
+    saveSession(); paint();
+  }
+  function toggleMark() {
+    var id = S.order[S.i];
+    if (S.marks[id]) delete S.marks[id]; else S.marks[id] = 1;
+    saveSession(); paint();
+  }
+
+  // ------------------------------------------------------------ 渲染
+  function paint() {
+    var inp = document.activeElement, fk = inp && inp.getAttribute ? inp.getAttribute("data-inp") : null, pos = null;
+    if (fk && inp.selectionStart != null) pos = inp.selectionStart;
+    var html = screen === "quiz" ? renderQuiz()
+      : screen === "result" ? renderResult()
+        : screen === "bank" ? renderBank()
+          : screen === "history" ? renderHistory() : renderStart();
+    app.innerHTML = html;
+    closeOverlay();   // 重新渲染後舊彈窗內容已過期（題號狀態、作答著色），一併收掉
+    if (fk) {
+      var n = app.querySelector("[data-inp='" + fk + "']");
+      if (n) { n.focus(); if (pos != null && n.setSelectionRange) { try { n.setSelectionRange(pos, pos); } catch (e) { } } }
+    }
+    startTimerIfNeeded();
+  }
+
+  var boot = restoreSession();
+  if (boot && !boot.done) S = boot;   // 供「繼續作答」使用，但停在開始畫面讓學生選擇
+  screen = "start";
+  paint();
+})();
+</script>
+</body>
+</html>

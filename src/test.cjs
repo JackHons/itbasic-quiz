@@ -8,12 +8,15 @@ const J = require("./judge.cjs");
 
 const PUB = process.env.QUIZ_OUT_DIR ? path.resolve(process.env.QUIZ_OUT_DIR) : path.join(__dirname, "..", "public");
 const ARTIFACTS = ["index.html", "itbasic-quiz.html"].map((f) => path.join(PUB, f));
-ARTIFACTS.slice(1).forEach((f) => {           // 兩個檔名必須逐位元組相同，否則 Pages 與自架會漂離
-  if (fs.readFileSync(f, "utf8") !== fs.readFileSync(ARTIFACTS[0], "utf8")) {
-    console.log("❌ " + path.basename(f) + " 與 index.html 內容不一致，請重跑 build"); process.exit(1);
+if (PUB === path.join(__dirname, "..", "public")) ARTIFACTS.push(path.join(__dirname, "..", "docs", "index.html"));
+// Pages(docs) 與自架(public) 必須是同一份位元組，否則兩邊行為會悄悄分岔
+const base = fs.readFileSync(ARTIFACTS[0], "utf8");
+ARTIFACTS.slice(1).forEach((f) => {
+  if (!fs.existsSync(f) || fs.readFileSync(f, "utf8") !== base) {
+    console.log("❌ " + path.basename(path.dirname(f)) + "/" + path.basename(f) + " 與 index.html 不一致，請重跑 build"); process.exit(1);
   }
 });
-const html = fs.readFileSync(ARTIFACTS[0], "utf8");
+const html = base;
 const head = "window.QUIZ_DATA = ";
 const p0 = html.indexOf(head);
 if (p0 < 0) { console.log("❌ 產物找不到 QUIZ_DATA"); process.exit(1); }

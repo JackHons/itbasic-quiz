@@ -11,16 +11,19 @@ A 庫 50 題 + B 庫 50 題（80 選擇 + 20 填空），每题附解釋與錯�
 ## 目錄
 
 ```
-public/index.html            ← GitHub Pages 服務的產物（與 itbasic-quiz.html 逐位元組相同）
+docs/index.html              ← GitHub Pages 實際服務的檔案（Pages 來源：main 分支 + /docs）
+public/index.html            ← 自架時的根頁，與 docs/index.html 逐位元組相同
 public/itbasic-quiz.html     ← 同一份產物的舊檔名，保留既有連結
 server.cjs                   ← 自架用的零相依靜態伺服器（Node 18+）
 src/                         ← 來源與建置：template.html / app.js / app.css / judge.cjs / content.cjs
   parse-questions.cjs        ← 解析原始題庫 → src/quiz-data.json（正解以源檔 ** 為準）
-  build.cjs                  ← 組裝 → public/index.html + public/itbasic-quiz.html
-  test.cjs                   ← 判題單測（洗牌 3,200 次比對 + 填空好／壞輸入回歸）
+  build.cjs                  ← 組裝 → public/ 兩檔 + docs/index.html（三者必須一致）
+  test.cjs                   ← 判題單測（洗牌 3,200 次比對 + 填空好／壞輸入回歸 + 三產物一致）
 data/bankA-question.txt      ← 原始題庫副本（重建必需）
 data/bankB-question.txt
 ```
+
+推送 `main` 後 Pages 會自動重建，約 10–60 秒生效；線上網址帶 `?v=1` 之類的查詢字串可繞開快取驗證新版本。
 
 ## 自行部署（内網 / 任何有 Node 的機器）
 
@@ -35,7 +38,7 @@ node server.cjs 8080                     # 或 node server.cjs --host 0.0.0.0 --
 
 ```bash
 node src/parse-questions.cjs   # data/*.txt → src/quiz-data.json
-node src/build.cjs             # → public/index.html + public/itbasic-quiz.html
+node src/build.cjs             # → public/index.html + public/itbasic-quiz.html + docs/index.html
 node src/test.cjs              # 期望最後輸出「✅ 全部單測通過」
 ```
 

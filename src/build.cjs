@@ -118,11 +118,15 @@ let html = read("template.html")
   .replace("/*__DATA__*/", inline(JSON.stringify(data)));
 
 const outDir = process.env.QUIZ_OUT_DIR ? path.resolve(process.env.QUIZ_OUT_DIR) : path.join(__dirname, "..", "public");
+const pagesDir = path.join(__dirname, "..", "docs");
 fs.mkdirSync(outDir, { recursive: true });
-// 同一份內容寫兩個檔名：index.html 給 GitHub Pages／根路徑用，itbasic-quiz.html 保留既有連結與 ZIP 結構
-const outputs = [path.join(outDir, "index.html"), path.join(outDir, "itbasic-quiz.html")];
+fs.mkdirSync(pagesDir, { recursive: true });
+// 同一份內容三個檔名：docs/index.html 給 GitHub Pages（分支來源只接受 / 或 /docs），
+// public/ 兩個檔名保留自架與 ZIP 交付時的既有連結，test.cjs 會驗證三者完全相同避免漂移
+const outputs = [path.join(outDir, "index.html"), path.join(outDir, "itbasic-quiz.html"), path.join(pagesDir, "index.html")];
 const out = outputs[0];
 outputs.forEach((f) => fs.writeFileSync(f, html));
+fs.writeFileSync(path.join(pagesDir, ".nojekyll"), "");
 
 // ---------- 5) 統計 ----------
 const kb = (fs.statSync(out).size / 1024).toFixed(1);
