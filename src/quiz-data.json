@@ -1,0 +1,1642 @@
+[
+ {
+  "src": "A",
+  "id": "A1",
+  "no": 1,
+  "category": "日常辦公與基礎詞彙",
+  "difficulty": 1,
+  "type": "mcq",
+  "stem": "在 Microsoft Word 中複製選取文字時常用哪種鍵盤快速鍵？",
+  "options": [
+   "Ctrl+V",
+   "Ctrl+C",
+   "Ctrl+X",
+   "Ctrl+P"
+  ],
+  "answerIndex": 1,
+  "answerText": "Ctrl+C"
+ },
+ {
+  "src": "A",
+  "id": "A2",
+  "no": 2,
+  "category": "日常辦公與基礎詞彙",
+  "difficulty": 1,
+  "type": "mcq",
+  "stem": "MS Word 中「尋找與取代」功能的用途是什麼？",
+  "options": [
+   "調整文字的字體樣式",
+   "搜尋特定單字或短語並將其替換為其他單字或短語",
+   "將圖片插入文件中",
+   "更改頁面設定"
+  ],
+  "answerIndex": 1,
+  "answerText": "搜尋特定單字或短語並將其替換為其他單字或短語"
+ },
+ {
+  "src": "A",
+  "id": "A3",
+  "no": 3,
+  "category": "日常辦公與基礎詞彙",
+  "difficulty": 1,
+  "type": "mcq",
+  "stem": "哪個指令用來撤銷 Microsoft Word 中的上一個動作？",
+  "options": [
+   "Ctrl+Z",
+   "Ctrl+Y",
+   "Ctrl+S",
+   "Ctrl+A"
+  ],
+  "answerIndex": 0,
+  "answerText": "Ctrl+Z"
+ },
+ {
+  "src": "A",
+  "id": "A4",
+  "no": 4,
+  "category": "日常辦公與基礎詞彙",
+  "difficulty": 1,
+  "type": "mcq",
+  "stem": "MS Word 中的哪個工具列可讓您變更文字的字體樣式、大小和顏色？",
+  "options": [
+   "首頁",
+   "插入",
+   "格式",
+   "樣式"
+  ],
+  "answerIndex": 0,
+  "answerText": "首頁"
+ },
+ {
+  "src": "A",
+  "id": "A5",
+  "no": 5,
+  "category": "日常辦公與基礎詞彙",
+  "difficulty": 1,
+  "type": "mcq",
+  "stem": "MS Word 中的「項目符號」功能可以幫助您實現什麼目標？",
+  "options": [
+   "建立編號列表",
+   "將影像插入文件中",
+   "對文字套用粗體格式",
+   "為項目建立項目符號列表"
+  ],
+  "answerIndex": 3,
+  "answerText": "為項目建立項目符號列表"
+ },
+ {
+  "src": "A",
+  "id": "A6",
+  "no": 6,
+  "category": "日常辦公與基礎詞彙",
+  "difficulty": 1,
+  "type": "mcq",
+  "stem": "MS Word 中使用哪個指令將文字對齊到左右邊距？",
+  "options": [
+   "置中",
+   "調整",
+   "對齊",
+   "分散"
+  ],
+  "answerIndex": 2,
+  "answerText": "對齊"
+ },
+ {
+  "src": "A",
+  "id": "A7",
+  "no": 7,
+  "category": "日常辦公與基礎詞彙",
+  "difficulty": 1,
+  "type": "mcq",
+  "stem": "Microsoft PowerPoint 的哪個元件用於組織和設計簡報中的投影片？",
+  "options": [
+   "投影片放映",
+   "設計主題",
+   "投影片瀏覽",
+   "動畫面板"
+  ],
+  "answerIndex": 1,
+  "answerText": "設計主題"
+ },
+ {
+  "src": "A",
+  "id": "A8",
+  "no": 8,
+  "category": "日常辦公與基礎詞彙",
+  "difficulty": 1,
+  "type": "mcq",
+  "stem": "PowerPoint 中「轉化」功能的用途是什麼？",
+  "options": [
+   "為文字新增動畫",
+   "變更字體樣式",
+   "控制投影片如何從一張移動到下一張",
+   "將圖片插入簡報中"
+  ],
+  "answerIndex": 2,
+  "answerText": "控制投影片如何從一張移動到下一張"
+ },
+ {
+  "src": "A",
+  "id": "A9",
+  "no": 9,
+  "category": "日常辦公與基礎詞彙",
+  "difficulty": 1,
+  "type": "mcq",
+  "stem": "PowerPoint 中的哪個視圖可讓您同時查看簡報中的所有投影片，並輕鬆重新排列它們？",
+  "options": [
+   "標準視圖",
+   "投影片瀏覽視圖",
+   "閱讀視圖",
+   "大綱視圖"
+  ],
+  "answerIndex": 1,
+  "answerText": "投影片瀏覽視圖"
+ },
+ {
+  "src": "A",
+  "id": "A10",
+  "no": 10,
+  "category": "日常辦公與基礎詞彙",
+  "difficulty": 1,
+  "type": "mcq",
+  "stem": "文書處理軟體的主要功能是？",
+  "options": [
+   "編輯文字及排版",
+   "計算數據",
+   "製作簡報",
+   "繪圖"
+  ],
+  "answerIndex": 0,
+  "answerText": "編輯文字及排版"
+ },
+ {
+  "src": "A",
+  "id": "A11",
+  "no": 11,
+  "category": "日常辦公與基礎詞彙",
+  "difficulty": 1,
+  "type": "mcq",
+  "stem": "PDF 檔案的主要特點是？",
+  "options": [
+   "跨平台且格式固定",
+   "可自由編輯",
+   "檔案大小小",
+   "只能在 Windows 開啟"
+  ],
+  "answerIndex": 0,
+  "answerText": "跨平台且格式固定"
+ },
+ {
+  "src": "A",
+  "id": "A12",
+  "no": 12,
+  "category": "日常辦公與基礎詞彙",
+  "difficulty": 1,
+  "type": "mcq",
+  "stem": "壓縮檔案的主要目的是？",
+  "options": [
+   "加密文件",
+   "減少檔案大小",
+   "提升執行速度",
+   "防止病毒感染"
+  ],
+  "answerIndex": 1,
+  "answerText": "減少檔案大小"
+ },
+ {
+  "src": "A",
+  "id": "A13",
+  "no": 13,
+  "category": "日常辦公與基礎詞彙",
+  "difficulty": 1,
+  "type": "mcq",
+  "stem": "瀏覽器的主要功能是？",
+  "options": [
+   "瀏覽網頁",
+   "編輯文件",
+   "播放遊戲",
+   "系統管理"
+  ],
+  "answerIndex": 0,
+  "answerText": "瀏覽網頁"
+ },
+ {
+  "src": "A",
+  "id": "A14",
+  "no": 14,
+  "category": "日常辦公與基礎詞彙",
+  "difficulty": 1,
+  "type": "mcq",
+  "stem": "電子郵件軟體必須具備的功能是？",
+  "options": [
+   "收發郵件",
+   "影片剪輯",
+   "文書處理",
+   "遊戲功能"
+  ],
+  "answerIndex": 0,
+  "answerText": "收發郵件"
+ },
+ {
+  "src": "A",
+  "id": "A15",
+  "no": 15,
+  "category": "日常辦公與基礎詞彙",
+  "difficulty": 1,
+  "type": "mcq",
+  "stem": "什麼是雲端儲存服務？",
+  "options": [
+   "本機硬碟儲存",
+   "透過網路存取的遠端儲存空間",
+   "USB 隨身碟",
+   "光碟儲存"
+  ],
+  "answerIndex": 1,
+  "answerText": "透過網路存取的遠端儲存空間"
+ },
+ {
+  "src": "A",
+  "id": "A16",
+  "no": 16,
+  "category": "日常辦公與基礎詞彙",
+  "difficulty": 1,
+  "type": "mcq",
+  "stem": "影像處理軟體的主要功能是？",
+  "options": [
+   "文字編輯",
+   "圖片編輯與修改",
+   "影片剪輯",
+   "音樂製作"
+  ],
+  "answerIndex": 1,
+  "answerText": "圖片編輯與修改"
+ },
+ {
+  "src": "A",
+  "id": "A17",
+  "no": 17,
+  "category": "日常辦公與基礎詞彙",
+  "difficulty": 1,
+  "type": "mcq",
+  "stem": "什麼是驅動程式？",
+  "options": [
+   "操作系統",
+   "硬體控制程式",
+   "應用程式",
+   "遊戲程式"
+  ],
+  "answerIndex": 1,
+  "answerText": "硬體控制程式"
+ },
+ {
+  "src": "A",
+  "id": "A18",
+  "no": 18,
+  "category": "日常辦公與基礎詞彙",
+  "difficulty": 1,
+  "type": "mcq",
+  "stem": "從第三代電腦到第四代電腦的過渡有哪些重大進步？",
+  "options": [
+   "微處理器的使用",
+   "滑鼠的發明",
+   "個人電腦的推出",
+   "圖形使用者介面的開發"
+  ],
+  "answerIndex": 0,
+  "answerText": "微處理器的使用"
+ },
+ {
+  "src": "A",
+  "id": "A19",
+  "no": 19,
+  "category": "日常辦公與基礎詞彙",
+  "difficulty": 1,
+  "type": "mcq",
+  "stem": "下列哪一項是第五代電腦的特色？",
+  "options": [
+   "打孔卡的使用",
+   "人工智慧(AI)",
+   "真空管作為主要部件",
+   "大型主機作為主導平台"
+  ],
+  "answerIndex": 1,
+  "answerText": "人工智慧(AI)"
+ },
+ {
+  "src": "A",
+  "id": "A20",
+  "no": 20,
+  "category": "日常辦公與基礎詞彙",
+  "difficulty": 1,
+  "type": "mcq",
+  "stem": "哪個組件是第二代電腦的特徵？",
+  "options": [
+   "真空管",
+   "電晶體",
+   "微處理器",
+   "積體電路"
+  ],
+  "answerIndex": 1,
+  "answerText": "電晶體"
+ },
+ {
+  "src": "A",
+  "id": "A21",
+  "no": 21,
+  "category": "日常辦公與基礎詞彙",
+  "difficulty": 1,
+  "type": "mcq",
+  "stem": "什麼是批次檔(Batch File)？",
+  "options": [
+   "自動執行的命令集合",
+   "壓縮檔",
+   "系統檔案",
+   "臨時檔案"
+  ],
+  "answerIndex": 0,
+  "answerText": "自動執行的命令集合"
+ },
+ {
+  "src": "A",
+  "id": "A22",
+  "no": 22,
+  "category": "日常辦公與基礎詞彙",
+  "difficulty": 1,
+  "type": "mcq",
+  "stem": "什麼是系統登錄檔？",
+  "options": [
+   "系統設定資料庫",
+   "使用者登入記錄",
+   "遊戲記錄檔",
+   "臨時檔案"
+  ],
+  "answerIndex": 0,
+  "answerText": "系統設定資料庫"
+ },
+ {
+  "src": "A",
+  "id": "A23",
+  "no": 23,
+  "category": "日常辦公與基礎詞彙",
+  "difficulty": 1,
+  "type": "mcq",
+  "stem": "系統還原點的功能是什麼？",
+  "options": [
+   "恢復系統至先前的狀態",
+   "清除所有檔案",
+   "更新系統",
+   "備份檔案"
+  ],
+  "answerIndex": 0,
+  "answerText": "恢復系統至先前的狀態"
+ },
+ {
+  "src": "A",
+  "id": "A24",
+  "no": 24,
+  "category": "日常辦公與基礎詞彙",
+  "difficulty": 1,
+  "type": "mcq",
+  "stem": "什麼是系統休眠？",
+  "options": [
+   "將記憶體內容儲存到硬碟並關機",
+   "關閉螢幕",
+   "關閉網路連線",
+   "暫停程式執行"
+  ],
+  "answerIndex": 0,
+  "answerText": "將記憶體內容儲存到硬碟並關機"
+ },
+ {
+  "src": "A",
+  "id": "A25",
+  "no": 25,
+  "category": "日常辦公與基礎詞彙",
+  "difficulty": 1,
+  "type": "mcq",
+  "stem": "系統更新的主要目的是？",
+  "options": [
+   "修補漏洞與改進功能",
+   "刪除檔案",
+   "清理硬碟",
+   "加速系統"
+  ],
+  "answerIndex": 0,
+  "answerText": "修補漏洞與改進功能"
+ },
+ {
+  "src": "A",
+  "id": "A26",
+  "no": 26,
+  "category": "日常辦公與基礎詞彙",
+  "difficulty": 1,
+  "type": "mcq",
+  "stem": "什麼是社交媒體？",
+  "options": [
+   "一種可以用來製作音樂的軟體",
+   "一種可以用來播放電影的設備",
+   "一種可以用來線上交流和分享資訊的平台",
+   "一種可以用來編輯照片的軟體"
+  ],
+  "answerIndex": 2,
+  "answerText": "一種可以用來線上交流和分享資訊的平台"
+ },
+ {
+  "src": "A",
+  "id": "A27",
+  "no": 27,
+  "category": "日常辦公與基礎詞彙",
+  "difficulty": 1,
+  "type": "mcq",
+  "stem": "什麼是網址？",
+  "options": [
+   "一種電腦遊戲",
+   "一種用於查看網頁的應用程式",
+   "一種用於發送和接收電子消息的通信方式",
+   "用於標識網頁的位址"
+  ],
+  "answerIndex": 3,
+  "answerText": "用於標識網頁的位址"
+ },
+ {
+  "src": "A",
+  "id": "A28",
+  "no": 28,
+  "category": "日常辦公與基礎詞彙",
+  "difficulty": 1,
+  "type": "mcq",
+  "stem": "超文本標記語言的英文縮寫為？",
+  "options": [
+   "HTMP",
+   "HTML",
+   "HXML",
+   "HPTL"
+  ],
+  "answerIndex": 1,
+  "answerText": "HTML"
+ },
+ {
+  "src": "A",
+  "id": "A29",
+  "no": 29,
+  "category": "日常辦公與基礎詞彙",
+  "difficulty": 1,
+  "type": "mcq",
+  "stem": "串接樣式表的英文縮寫為？",
+  "options": [
+   "CSS",
+   "CCS",
+   "CSL",
+   "CPS"
+  ],
+  "answerIndex": 0,
+  "answerText": "CSS"
+ },
+ {
+  "src": "A",
+  "id": "A30",
+  "no": 30,
+  "category": "日常辦公與基礎詞彙",
+  "difficulty": 1,
+  "type": "mcq",
+  "stem": "統一資源定位器的英文縮寫為？",
+  "options": [
+   "URP",
+   "URL",
+   "ULR",
+   "URN"
+  ],
+  "answerIndex": 1,
+  "answerText": "URL"
+ },
+ {
+  "src": "A",
+  "id": "A31",
+  "no": 31,
+  "category": "日常辦公與基礎詞彙",
+  "difficulty": 1,
+  "type": "mcq",
+  "stem": "使用者介面的英文縮寫為？",
+  "options": [
+   "UI",
+   "UE",
+   "UP",
+   "US"
+  ],
+  "answerIndex": 0,
+  "answerText": "UI"
+ },
+ {
+  "src": "A",
+  "id": "A32",
+  "no": 32,
+  "category": "日常辦公與基礎詞彙",
+  "difficulty": 1,
+  "type": "mcq",
+  "stem": "結構化查詢語言的英文縮寫為？",
+  "options": [
+   "SQP",
+   "SQL",
+   "SPL",
+   "SGL"
+  ],
+  "answerIndex": 1,
+  "answerText": "SQL"
+ },
+ {
+  "src": "A",
+  "id": "A33",
+  "no": 33,
+  "category": "日常辦公與基礎詞彙",
+  "difficulty": 1,
+  "type": "mcq",
+  "stem": "演算法的英文為？",
+  "options": [
+   "Program",
+   "Code",
+   "Algorithm",
+   "Function"
+  ],
+  "answerIndex": 2,
+  "answerText": "Algorithm"
+ },
+ {
+  "src": "A",
+  "id": "A34",
+  "no": 34,
+  "category": "日常辦公與基礎詞彙",
+  "difficulty": 1,
+  "type": "mcq",
+  "stem": "除錯的英文為？",
+  "options": [
+   "Testing",
+   "Debugging",
+   "Coding",
+   "Compiling"
+  ],
+  "answerIndex": 1,
+  "answerText": "Debugging"
+ },
+ {
+  "src": "A",
+  "id": "A35",
+  "no": 35,
+  "category": "日常辦公與基礎詞彙",
+  "difficulty": 1,
+  "type": "mcq",
+  "stem": "編譯器的英文為？",
+  "options": [
+   "Interpreter",
+   "Compiler",
+   "Debugger",
+   "Editor"
+  ],
+  "answerIndex": 1,
+  "answerText": "Compiler"
+ },
+ {
+  "src": "A",
+  "id": "A36",
+  "no": 36,
+  "category": "日常辦公與基礎詞彙",
+  "difficulty": 1,
+  "type": "mcq",
+  "stem": "程式設計的英文為？",
+  "options": [
+   "Programming",
+   "Coding",
+   "Development",
+   "Scripting"
+  ],
+  "answerIndex": 0,
+  "answerText": "Programming"
+ },
+ {
+  "src": "A",
+  "id": "A37",
+  "no": 37,
+  "category": "日常辦公與基礎詞彙",
+  "difficulty": 1,
+  "type": "mcq",
+  "stem": "上傳的英文為？",
+  "options": [
+   "Download",
+   "Upload",
+   "Transfer",
+   "Send"
+  ],
+  "answerIndex": 1,
+  "answerText": "Upload"
+ },
+ {
+  "src": "A",
+  "id": "A38",
+  "no": 38,
+  "category": "日常辦公與基礎詞彙",
+  "difficulty": 1,
+  "type": "mcq",
+  "stem": "下載的英文為？",
+  "options": [
+   "Upload",
+   "Download",
+   "Transfer",
+   "Import"
+  ],
+  "answerIndex": 1,
+  "answerText": "Download"
+ },
+ {
+  "src": "A",
+  "id": "A39",
+  "no": 39,
+  "category": "日常辦公與基礎詞彙",
+  "difficulty": 1,
+  "type": "mcq",
+  "stem": "備份的英文為？",
+  "options": [
+   "Recovery",
+   "Backup",
+   "Archive",
+   "Storage"
+  ],
+  "answerIndex": 1,
+  "answerText": "Backup"
+ },
+ {
+  "src": "A",
+  "id": "A40",
+  "no": 40,
+  "category": "日常辦公與基礎詞彙",
+  "difficulty": 1,
+  "type": "mcq",
+  "stem": "加密的英文為？",
+  "options": [
+   "Decryption",
+   "Encryption",
+   "Protection",
+   "Security"
+  ],
+  "answerIndex": 1,
+  "answerText": "Encryption"
+ },
+ {
+  "src": "A",
+  "id": "A41",
+  "no": 41,
+  "category": "日常辦公與基礎詞彙",
+  "difficulty": 1,
+  "type": "mcq",
+  "stem": "惡意軟體的英文為？",
+  "options": [
+   "Virus",
+   "Malware",
+   "Spyware",
+   "Adware"
+  ],
+  "answerIndex": 1,
+  "answerText": "Malware"
+ },
+ {
+  "src": "A",
+  "id": "A42",
+  "no": 42,
+  "category": "日常辦公與基礎詞彙",
+  "difficulty": 1,
+  "type": "mcq",
+  "stem": "網路安全的英文為？",
+  "options": [
+   "Network Safety",
+   "Cybersecurity",
+   "Internet Security",
+   "Web Protection"
+  ],
+  "answerIndex": 1,
+  "answerText": "Cybersecurity"
+ },
+ {
+  "src": "A",
+  "id": "A43",
+  "no": 43,
+  "category": "日常辦公與基礎詞彙",
+  "difficulty": 1,
+  "type": "mcq",
+  "stem": "資料的英文為？",
+  "options": [
+   "Information",
+   "Data",
+   "File",
+   "Record"
+  ],
+  "answerIndex": 1,
+  "answerText": "Data"
+ },
+ {
+  "src": "A",
+  "id": "A44",
+  "no": 44,
+  "category": "日常辦公與基礎詞彙",
+  "difficulty": 1,
+  "type": "mcq",
+  "stem": "頻寬的英文為？",
+  "options": [
+   "Speed",
+   "Bandwidth",
+   "Capacity",
+   "Range"
+  ],
+  "answerIndex": 1,
+  "answerText": "Bandwidth"
+ },
+ {
+  "src": "A",
+  "id": "A45",
+  "no": 45,
+  "category": "日常辦公與基礎詞彙",
+  "difficulty": 1,
+  "type": "mcq",
+  "stem": "快取的英文為？",
+  "options": [
+   "Memory",
+   "Cache",
+   "Buffer",
+   "Storage"
+  ],
+  "answerIndex": 1,
+  "answerText": "Cache"
+ },
+ {
+  "src": "A",
+  "id": "A46",
+  "no": 46,
+  "category": "日常辦公與基礎詞彙",
+  "difficulty": 1,
+  "type": "mcq",
+  "stem": "藍芽的英文為？",
+  "options": [
+   "WiFi",
+   "Bluetooth",
+   "Infrared",
+   "NFC"
+  ],
+  "answerIndex": 1,
+  "answerText": "Bluetooth"
+ },
+ {
+  "src": "A",
+  "id": "A47",
+  "no": 47,
+  "category": "日常辦公與基礎詞彙",
+  "difficulty": 1,
+  "type": "mcq",
+  "stem": "無線網路的英文縮寫為？",
+  "options": [
+   "WeFi",
+   "WiFi",
+   "WiRe",
+   "WeRe"
+  ],
+  "answerIndex": 1,
+  "answerText": "WiFi"
+ },
+ {
+  "src": "A",
+  "id": "A48",
+  "no": 48,
+  "category": "日常辦公與基礎詞彙",
+  "difficulty": 1,
+  "type": "mcq",
+  "stem": "資料庫的英文為？",
+  "options": [
+   "Data Storage",
+   "Database",
+   "Data Center",
+   "Data Warehouse"
+  ],
+  "answerIndex": 1,
+  "answerText": "Database"
+ },
+ {
+  "src": "A",
+  "id": "A49",
+  "no": 49,
+  "category": "日常辦公與基礎詞彙",
+  "difficulty": 1,
+  "type": "mcq",
+  "stem": "伺服器的英文為？",
+  "options": [
+   "Client",
+   "Router",
+   "Server",
+   "Gateway"
+  ],
+  "answerIndex": 2,
+  "answerText": "Server"
+ },
+ {
+  "src": "A",
+  "id": "A50",
+  "no": 50,
+  "category": "日常辦公與基礎詞彙",
+  "difficulty": 1,
+  "type": "mcq",
+  "stem": "資訊科技的英文縮寫為？",
+  "options": [
+   "IT",
+   "IS",
+   "IC",
+   "IP"
+  ],
+  "answerIndex": 0,
+  "answerText": "IT"
+ },
+ {
+  "src": "B",
+  "id": "B1",
+  "no": 1,
+  "category": "電腦硬件與作業系統",
+  "difficulty": 1,
+  "type": "mcq",
+  "stem": "哪一組全部屬於硬件？",
+  "options": [
+   "鍵盤、Windows",
+   "滑鼠、主機板",
+   "螢幕、瀏覽器",
+   "文書程式、硬碟"
+  ],
+  "answerIndex": 1,
+  "answerText": "滑鼠、主機板"
+ },
+ {
+  "src": "B",
+  "id": "B2",
+  "no": 2,
+  "category": "電腦硬件與作業系統",
+  "difficulty": 1,
+  "type": "mcq",
+  "stem": "哪個零件負責執行算式的加法指令？",
+  "options": [
+   "SSD",
+   "電源供應器",
+   "RAM",
+   "中央處理器"
+  ],
+  "answerIndex": 3,
+  "answerText": "中央處理器"
+ },
+ {
+  "src": "B",
+  "id": "B3",
+  "no": 3,
+  "category": "電腦硬件與作業系統",
+  "difficulty": 1,
+  "type": "mcq",
+  "stem": "CPU 和記憶體經哪個部件交換資料？",
+  "options": [
+   "主機板",
+   "機箱側板",
+   "散熱鰭片",
+   "電源線"
+  ],
+  "answerIndex": 0,
+  "answerText": "主機板"
+ },
+ {
+  "src": "B",
+  "id": "B4",
+  "no": 4,
+  "category": "電腦硬件與作業系統",
+  "difficulty": 1,
+  "type": "mcq",
+  "stem": "CPU 過熱時，應優先檢查甚麼？",
+  "options": [
+   "SSD 剩餘容量",
+   "螢幕亮度",
+   "散熱器的積塵",
+   "鍵盤的接線"
+  ],
+  "answerIndex": 2,
+  "answerText": "散熱器的積塵"
+ },
+ {
+  "src": "B",
+  "id": "B5",
+  "no": 5,
+  "category": "電腦硬件與作業系統",
+  "difficulty": 1,
+  "type": "mcq",
+  "stem": "哪個部件把插座的電力轉為主機所需的電力？",
+  "options": [
+   "顯示卡",
+   "電源供應器",
+   "固態硬碟",
+   "CPU 風扇"
+  ],
+  "answerIndex": 1,
+  "answerText": "電源供應器"
+ },
+ {
+  "src": "B",
+  "id": "B6",
+  "no": 6,
+  "category": "電腦硬件與作業系統",
+  "difficulty": 1,
+  "type": "mcq",
+  "stem": "儲存影片時顯示磁碟已滿，先查看哪項？",
+  "options": [
+   "CPU 溫度",
+   "螢幕解像度",
+   "SSD 可用空間",
+   "RAM 使用量"
+  ],
+  "answerIndex": 2,
+  "answerText": "SSD 可用空間"
+ },
+ {
+  "src": "B",
+  "id": "B7",
+  "no": 7,
+  "category": "電腦硬件與作業系統",
+  "difficulty": 1,
+  "type": "mcq",
+  "stem": "要查證分頁太多是否耗盡記憶體，應看哪項？",
+  "options": [
+   "RAM 使用量",
+   "SSD 剩餘容量",
+   "CPU 溫度",
+   "螢幕更新率"
+  ],
+  "answerIndex": 0,
+  "answerText": "RAM 使用量"
+ },
+ {
+  "src": "B",
+  "id": "B8",
+  "no": 8,
+  "category": "電腦硬件與作業系統",
+  "difficulty": 1,
+  "type": "mcq",
+  "stem": "哪個部件主要負責繪製遊戲的立體場景？",
+  "options": [
+   "SSD",
+   "機箱風扇",
+   "電源供應器",
+   "圖形處理器"
+  ],
+  "answerIndex": 3,
+  "answerText": "圖形處理器"
+ },
+ {
+  "src": "B",
+  "id": "B9",
+  "no": 9,
+  "category": "電腦硬件與作業系統",
+  "difficulty": 1,
+  "type": "mcq",
+  "stem": "哪個部件用來固定和保護主機內的零件？",
+  "options": [
+   "散熱器",
+   "機箱",
+   "記憶體",
+   "顯示卡"
+  ],
+  "answerIndex": 1,
+  "answerText": "機箱"
+ },
+ {
+  "src": "B",
+  "id": "B10",
+  "no": 10,
+  "category": "電腦硬件與作業系統",
+  "difficulty": 1,
+  "type": "mcq",
+  "stem": "更換獨立顯示卡時，應使用哪個插槽？",
+  "options": [
+   "PCIe 插槽",
+   "CPU 插座",
+   "記憶體插槽",
+   "M.2 插槽"
+  ],
+  "answerIndex": 0,
+  "answerText": "PCIe 插槽"
+ },
+ {
+  "src": "B",
+  "id": "B11",
+  "no": 11,
+  "category": "電腦硬件與作業系統",
+  "difficulty": 1,
+  "type": "mcq",
+  "stem": "把紙本插圖輸入電腦，應使用哪種設備？",
+  "options": [
+   "印表機",
+   "喇叭",
+   "螢幕",
+   "掃描器"
+  ],
+  "answerIndex": 3,
+  "answerText": "掃描器"
+ },
+ {
+  "src": "B",
+  "id": "B12",
+  "no": 12,
+  "category": "電腦硬件與作業系統",
+  "difficulty": 1,
+  "type": "mcq",
+  "stem": "按下鍵盤的字母鍵時，資料往哪裏傳？",
+  "options": [
+   "主機 → 鍵盤",
+   "螢幕 → 主機",
+   "鍵盤 → 主機",
+   "鍵盤 → 滑鼠"
+  ],
+  "answerIndex": 2,
+  "answerText": "鍵盤 → 主機"
+ },
+ {
+  "src": "B",
+  "id": "B13",
+  "no": 13,
+  "category": "電腦硬件與作業系統",
+  "difficulty": 1,
+  "type": "mcq",
+  "stem": "哪一組都是輸出設備？",
+  "options": [
+   "螢幕、印表機",
+   "滑鼠、印表機",
+   "鍵盤、掃描器",
+   "鍵盤、螢幕"
+  ],
+  "answerIndex": 0,
+  "answerText": "螢幕、印表機"
+ },
+ {
+  "src": "B",
+  "id": "B14",
+  "no": 14,
+  "category": "電腦硬件與作業系統",
+  "difficulty": 1,
+  "type": "mcq",
+  "stem": "把主機檔案複製到隨身碟時，資料怎樣流動？",
+  "options": [
+   "滑鼠 → 主機",
+   "隨身碟 → 主機",
+   "螢幕 → 隨身碟",
+   "主機 → 隨身碟"
+  ],
+  "answerIndex": 3,
+  "answerText": "主機 → 隨身碟"
+ },
+ {
+  "src": "B",
+  "id": "B15",
+  "no": 15,
+  "category": "電腦硬件與作業系統",
+  "difficulty": 1,
+  "type": "mcq",
+  "stem": "哪種接線可把主機的畫面傳到螢幕？",
+  "options": [
+   "滑鼠線",
+   "HDMI 線",
+   "主機電源線",
+   "鍵盤線"
+  ],
+  "answerIndex": 1,
+  "answerText": "HDMI 線"
+ },
+ {
+  "src": "B",
+  "id": "B16",
+  "no": 16,
+  "category": "電腦硬件與作業系統",
+  "difficulty": 1,
+  "type": "mcq",
+  "stem": "哪項是電腦表示資料的最小單位？",
+  "options": [
+   "Byte",
+   "KB",
+   "bit",
+   "MB"
+  ],
+  "answerIndex": 2,
+  "answerText": "bit"
+ },
+ {
+  "src": "B",
+  "id": "B17",
+  "no": 17,
+  "category": "電腦硬件與作業系統",
+  "difficulty": 1,
+  "type": "mcq",
+  "stem": "一盞燈代表一個位元，可用幾種狀態記錄資料？",
+  "options": [
+   "2種",
+   "4種",
+   "8種",
+   "16種"
+  ],
+  "answerIndex": 0,
+  "answerText": "2種"
+ },
+ {
+  "src": "B",
+  "id": "B18",
+  "no": 18,
+  "category": "電腦硬件與作業系統",
+  "difficulty": 1,
+  "type": "mcq",
+  "stem": "用 8 盞燈記錄 1 個 Byte，記錄 3 個 Byte 需幾盞？",
+  "options": [
+   "11 盞",
+   "24 盞",
+   "16 盞",
+   "32 盞"
+  ],
+  "answerIndex": 1,
+  "answerText": "24 盞"
+ },
+ {
+  "src": "B",
+  "id": "B19",
+  "no": 19,
+  "category": "電腦硬件與作業系統",
+  "difficulty": 1,
+  "type": "mcq",
+  "stem": "把 01000001 最右的一位改為 0，結果是甚麼？",
+  "options": [
+   "00000001",
+   "01000010",
+   "11000001",
+   "01000000"
+  ],
+  "answerIndex": 3,
+  "answerText": "01000000"
+ },
+ {
+  "src": "B",
+  "id": "B20",
+  "no": 20,
+  "category": "電腦硬件與作業系統",
+  "difficulty": 1,
+  "type": "mcq",
+  "stem": "哪項屬於應用程式？",
+  "options": [
+   "Windows",
+   "iOS",
+   "文書處理程式",
+   "中央處理器"
+  ],
+  "answerIndex": 2,
+  "answerText": "文書處理程式"
+ },
+ {
+  "src": "B",
+  "id": "B21",
+  "no": 21,
+  "category": "電腦硬件與作業系統",
+  "difficulty": 1,
+  "type": "mcq",
+  "stem": "在 iPhone 上，哪個系統管理 App 的鏡頭使用權？",
+  "options": [
+   "Windows",
+   "iOS",
+   "Word",
+   "UEFI"
+  ],
+  "answerIndex": 1,
+  "answerText": "iOS"
+ },
+ {
+  "src": "B",
+  "id": "B22",
+  "no": 22,
+  "category": "電腦硬件與作業系統",
+  "difficulty": 1,
+  "type": "mcq",
+  "stem": "按下主機電源鍵後，哪件事最先發生？",
+  "options": [
+   "顯示桌面",
+   "載入報告",
+   "啟動文書程式",
+   "零件獲得供電"
+  ],
+  "answerIndex": 3,
+  "answerText": "零件獲得供電"
+ },
+ {
+  "src": "B",
+  "id": "B23",
+  "no": 23,
+  "category": "電腦硬件與作業系統",
+  "difficulty": 1,
+  "type": "mcq",
+  "stem": "開機時，UEFI 先執行哪項工作？",
+  "options": [
+   "檢查主機硬件",
+   "播放登入音樂",
+   "顯示報告首頁",
+   "啟動列印工作"
+  ],
+  "answerIndex": 0,
+  "answerText": "檢查主機硬件"
+ },
+ {
+  "src": "B",
+  "id": "B24",
+  "no": 24,
+  "category": "電腦硬件與作業系統",
+  "difficulty": 1,
+  "type": "mcq",
+  "stem": "從 SSD 啟動 Windows 時，系統核心會載入哪裏？",
+  "options": [
+   "顯示卡接口",
+   "電源供應器",
+   "RAM",
+   "機箱風扇"
+  ],
+  "answerIndex": 2,
+  "answerText": "RAM"
+ },
+ {
+  "src": "B",
+  "id": "B25",
+  "no": 25,
+  "category": "電腦硬件與作業系統",
+  "difficulty": 1,
+  "type": "mcq",
+  "stem": "在 SSD 開啟報告時，系統用甚麼找出該檔案？",
+  "options": [
+   "螢幕亮度",
+   "檔名和資料夾",
+   "CPU 溫度",
+   "滑鼠的型號"
+  ],
+  "answerIndex": 1,
+  "answerText": "檔名和資料夾"
+ },
+ {
+  "src": "B",
+  "id": "B26",
+  "no": 26,
+  "category": "電腦硬件與作業系統",
+  "difficulty": 1,
+  "type": "mcq",
+  "stem": "再次開啟報告時，哪種情況可省去重讀 SSD？",
+  "options": [
+   "資料仍在 RAM 快取",
+   "螢幕仍然亮着",
+   "滑鼠仍指向檔名",
+   "印表機仍然開着"
+  ],
+  "answerIndex": 0,
+  "answerText": "資料仍在 RAM 快取"
+ },
+ {
+  "src": "B",
+  "id": "B27",
+  "no": 27,
+  "category": "電腦硬件與作業系統",
+  "difficulty": 1,
+  "type": "mcq",
+  "stem": "哪項工作主要由作業系統負責？",
+  "options": [
+   "繪製報告封面",
+   "把交流電變直流電",
+   "分配記憶體給程式",
+   "把墨粉印到紙上"
+  ],
+  "answerIndex": 2,
+  "answerText": "分配記憶體給程式"
+ },
+ {
+  "src": "B",
+  "id": "B28",
+  "no": 28,
+  "category": "電腦硬件與作業系統",
+  "difficulty": 1,
+  "type": "mcq",
+  "stem": "Windows 透過甚麼控制特定型號的印表機？",
+  "options": [
+   "報告的檔名",
+   "螢幕的接線",
+   "文件的字型",
+   "印表機驅動程式"
+  ],
+  "answerIndex": 3,
+  "answerText": "印表機驅動程式"
+ },
+ {
+  "src": "B",
+  "id": "B29",
+  "no": 29,
+  "category": "電腦硬件與作業系統",
+  "difficulty": 1,
+  "type": "mcq",
+  "stem": "哪種情況顯示電腦正在進行多工處理？",
+  "options": [
+   "播歌時編輯報告",
+   "先關機再開機",
+   "按一次電源鍵",
+   "把一張紙放入紙匣"
+  ],
+  "answerIndex": 0,
+  "answerText": "播歌時編輯報告"
+ },
+ {
+  "src": "B",
+  "id": "B30",
+  "no": 30,
+  "category": "電腦硬件與作業系統",
+  "difficulty": 1,
+  "type": "mcq",
+  "stem": "要判斷軟件是否開源，應查看哪項？",
+  "options": [
+   "下載費用",
+   "安裝檔大小",
+   "支援的螢幕尺寸",
+   "原始碼及授權條款"
+  ],
+  "answerIndex": 3,
+  "answerText": "原始碼及授權條款"
+ },
+ {
+  "src": "B",
+  "id": "B31",
+  "no": 31,
+  "category": "電腦硬件與作業系統",
+  "difficulty": 1,
+  "type": "blank",
+  "stem": "安裝記憶體時，應把金手指上的＿＿＿對準插槽的凸位，才可正確插入。",
+  "options": [
+   "缺口"
+  ],
+  "answerIndex": 0,
+  "answerText": "缺口"
+ },
+ {
+  "src": "B",
+  "id": "B32",
+  "no": 32,
+  "category": "電腦硬件與作業系統",
+  "difficulty": 1,
+  "type": "blank",
+  "stem": "散熱器上有許多薄薄的金屬片，稱為散熱＿＿＿，用來增加與空氣接觸的面積。",
+  "options": [
+   "鰭片"
+  ],
+  "answerIndex": 0,
+  "answerText": "鰭片"
+ },
+ {
+  "src": "B",
+  "id": "B33",
+  "no": 33,
+  "category": "電腦硬件與作業系統",
+  "difficulty": 1,
+  "type": "blank",
+  "stem": "安裝散熱器時，可在它與 CPU 的接觸面塗上＿＿＿，幫助傳熱。",
+  "options": [
+   "導熱膏"
+  ],
+  "answerIndex": 0,
+  "answerText": "導熱膏"
+ },
+ {
+  "src": "B",
+  "id": "B34",
+  "no": 34,
+  "category": "電腦硬件與作業系統",
+  "difficulty": 1,
+  "type": "blank",
+  "stem": "主機因停電而關閉時，暫存在＿＿＿內而尚未儲存的修改通常會消失。",
+  "options": [
+   "RAM"
+  ],
+  "answerIndex": 0,
+  "answerText": "RAM"
+ },
+ {
+  "src": "B",
+  "id": "B35",
+  "no": 35,
+  "category": "電腦硬件與作業系統",
+  "difficulty": 1,
+  "type": "blank",
+  "stem": "教材中一端有固定孔的長條形 SSD，裝在主機板上標示為＿＿＿的插槽。",
+  "options": [
+   "M.2"
+  ],
+  "answerIndex": 0,
+  "answerText": "M.2"
+ },
+ {
+  "src": "B",
+  "id": "B36",
+  "no": 36,
+  "category": "電腦硬件與作業系統",
+  "difficulty": 1,
+  "type": "blank",
+  "stem": "電源供應器面向插座的一端接收交流電，輸出給主機零件的是＿＿＿電。",
+  "options": [
+   "直流"
+  ],
+  "answerIndex": 0,
+  "answerText": "直流"
+ },
+ {
+  "src": "B",
+  "id": "B37",
+  "no": 37,
+  "category": "電腦硬件與作業系統",
+  "difficulty": 1,
+  "type": "blank",
+  "stem": "獨立顯示卡上的圖形處理器負責運算影像，其英文縮寫是＿＿＿。",
+  "options": [
+   "GPU"
+  ],
+  "answerIndex": 0,
+  "answerText": "GPU"
+ },
+ {
+  "src": "B",
+  "id": "B38",
+  "no": 38,
+  "category": "電腦硬件與作業系統",
+  "difficulty": 1,
+  "type": "blank",
+  "stem": "這台電腦沒有獨立顯示卡，仍能輸出畫面，因為 CPU 內建了＿＿＿晶片。",
+  "options": [
+   "內置顯示"
+  ],
+  "answerIndex": 0,
+  "answerText": "內置顯示"
+ },
+ {
+  "src": "B",
+  "id": "B39",
+  "no": 39,
+  "category": "電腦硬件與作業系統",
+  "difficulty": 1,
+  "type": "blank",
+  "stem": "器材清單上寫着「Mouse」。要移動畫面上的指標，請取出這項設備，其中文名稱是＿＿＿。",
+  "options": [
+   "滑鼠"
+  ],
+  "answerIndex": 0,
+  "answerText": "滑鼠"
+ },
+ {
+  "src": "B",
+  "id": "B40",
+  "no": 40,
+  "category": "電腦硬件與作業系統",
+  "difficulty": 1,
+  "type": "blank",
+  "stem": "技術員請你接上「Keyboard」來輸入報告標題。這項設備的中文名稱是＿＿＿。",
+  "options": [
+   "鍵盤"
+  ],
+  "answerIndex": 0,
+  "answerText": "鍵盤"
+ },
+ {
+  "src": "B",
+  "id": "B41",
+  "no": 41,
+  "category": "電腦硬件與作業系統",
+  "difficulty": 1,
+  "type": "blank",
+  "stem": "隨身碟使用通用序列匯流排（Universal Serial Bus）傳送檔案，此連接標準簡稱＿＿＿。",
+  "options": [
+   "USB"
+  ],
+  "answerIndex": 0,
+  "answerText": "USB"
+ },
+ {
+  "src": "B",
+  "id": "B42",
+  "no": 42,
+  "category": "電腦硬件與作業系統",
+  "difficulty": 1,
+  "type": "blank",
+  "stem": "若亮燈代表 1，熄燈代表 0，從左到右依次為「熄、亮、亮、熄」，便記作＿＿＿。",
+  "options": [
+   "0110"
+  ],
+  "answerIndex": 0,
+  "answerText": "0110"
+ },
+ {
+  "src": "B",
+  "id": "B43",
+  "no": 43,
+  "category": "電腦硬件與作業系統",
+  "difficulty": 1,
+  "type": "blank",
+  "stem": "31 位同學各記錄 1 個 bit，再加上老師的 1 個 bit，合共是＿＿＿個 Byte。",
+  "options": [
+   "4"
+  ],
+  "answerIndex": 0,
+  "answerText": "4"
+ },
+ {
+  "src": "B",
+  "id": "B44",
+  "no": 44,
+  "category": "電腦硬件與作業系統",
+  "difficulty": 1,
+  "type": "blank",
+  "stem": "字母 A 和 B 的編碼分別為 01000001 和 01000010。比較兩者，共有＿＿＿個位元不同。",
+  "options": [
+   "2"
+  ],
+  "answerIndex": 0,
+  "answerText": "2"
+ },
+ {
+  "src": "B",
+  "id": "B45",
+  "no": 45,
+  "category": "電腦硬件與作業系統",
+  "difficulty": 1,
+  "type": "blank",
+  "stem": "開機時，CPU 先執行儲存在主機板晶片上的開機程式。這類內置程式統稱為＿＿＿。",
+  "options": [
+   "韌體"
+  ],
+  "answerIndex": 0,
+  "answerText": "韌體"
+ },
+ {
+  "src": "B",
+  "id": "B46",
+  "no": 46,
+  "category": "電腦硬件與作業系統",
+  "difficulty": 1,
+  "type": "blank",
+  "stem": "Windows 和 iOS 都能管理硬件，讓使用者執行應用程式。這一類軟件稱為＿＿＿。",
+  "options": [
+   "作業系統"
+  ],
+  "answerIndex": 0,
+  "answerText": "作業系統"
+ },
+ {
+  "src": "B",
+  "id": "B47",
+  "no": 47,
+  "category": "電腦硬件與作業系統",
+  "difficulty": 1,
+  "type": "blank",
+  "stem": "重開報告時，Windows 可重用留在 RAM 的資料副本。這種暫存機制稱為＿＿＿。",
+  "options": [
+   "快取"
+  ],
+  "answerIndex": 0,
+  "answerText": "快取"
+ },
+ {
+  "src": "B",
+  "id": "B48",
+  "no": 48,
+  "category": "電腦硬件與作業系統",
+  "difficulty": 1,
+  "type": "blank",
+  "stem": "列印報告時，驅動程式把列印指令交給＿＿＿，由這台設備在紙上印出文字。",
+  "options": [
+   "印表機"
+  ],
+  "answerIndex": 0,
+  "answerText": "印表機"
+ },
+ {
+  "src": "B",
+  "id": "B49",
+  "no": 49,
+  "category": "電腦硬件與作業系統",
+  "difficulty": 1,
+  "type": "blank",
+  "stem": "某文書程式容許使用者依授權查看、修改和分享原始碼，這類軟件稱為＿＿＿軟件。",
+  "options": [
+   "開源"
+  ],
+  "answerIndex": 0,
+  "answerText": "開源"
+ },
+ {
+  "src": "B",
+  "id": "B50",
+  "no": 50,
+  "category": "電腦硬件與作業系統",
+  "difficulty": 1,
+  "type": "blank",
+  "stem": "同一部電腦一邊播放音樂，一邊讓學生編輯報告。作業系統的這項能力稱為＿＿＿處理。",
+  "options": [
+   "多工"
+  ],
+  "answerIndex": 0,
+  "answerText": "多工"
+ }
+]
